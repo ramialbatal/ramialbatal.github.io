@@ -14,3 +14,6 @@
   summary for AI tools. Keep both in step with the page text when it changes (role, profiles, projects).
 - Site name: "AI for things that matter" (homepage `WebSite` structured data, and `og:site_name` on the homepage and
   every clock). Google shows one name and one icon (`favicon.ico`, `favicon.svg`) for all of ramialbatal.github.io.
+- Layout: a sidebar (photo, name, menu, profile links) and one section at a time in the centre (`section.panel`,
+  `#bio`, `#clocks`, `#autozip`). To add a section, such as articles, add a menu link and a `section.panel` with
+  the same id. Without JavaScript, every section shows in order, so search engines see all the content.

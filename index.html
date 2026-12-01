@@ -113,201 +113,221 @@
     --accent-soft: #1c2a35;
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--text);
     font: 17px/1.65 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
   }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 72px 16px 56px; }
-  header { display: flex; align-items: center; gap: 32px; }
-  .intro { min-width: 0; }
-  .photo {
-    flex: none;
-    display: block;
-    width: 160px;
-    height: 160px;
-    border-radius: 20px;
-    object-fit: cover;
-    border: 3px solid var(--surface);
-    box-shadow: 0 0 0 1px var(--line);
-  }
-  @media (max-width: 560px) {
-    header { flex-direction: column; align-items: flex-start; gap: 20px; }
-    .photo { width: 120px; height: 120px; }
-  }
-  header h1 {
-    font-family: "Source Serif 4", Georgia, serif;
-    font-weight: 600;
-    font-size: clamp(2.2rem, 6vw, 3rem);
-    line-height: 1.1;
-    margin: 0 0 12px;
-    letter-spacing: -0.01em;
-  }
-  .slogan {
-    font-family: "Source Serif 4", Georgia, serif;
-    font-style: italic;
-    font-size: 1.3rem;
-    color: var(--accent);
-    margin: 0 0 8px;
-  }
-  .role { color: var(--muted); font-size: 1.1rem; margin: 0 0 18px; }
-  .links { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0; list-style: none; }
-  .links a {
-    display: inline-block;
-    padding: 6px 14px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    color: var(--text);
-    text-decoration: none;
-    font-size: 0.92rem;
-    font-weight: 500;
-    background: var(--surface);
-  }
-  .links a:hover, .links a:focus-visible { border-color: var(--accent); color: var(--accent); }
-  section { margin-top: 56px; }
-  h2 {
-    font-size: 0.8rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--muted);
-    margin: 0 0 16px;
-  }
-  p { margin: 0 0 14px; }
   a { color: var(--accent); }
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 20px 22px;
-    margin-bottom: 14px;
-  }
+  p { margin: 0 0 14px; }
+
+  /* Layout: a sidebar with who I am and the menu, and the chosen section in the centre */
+  .layout { max-width: 1100px; margin: 0 auto; padding: 56px 24px; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 56px; }
+  .side { position: sticky; top: 40px; align-self: start; }
+  .photo { display: block; width: 132px; height: 132px; border-radius: 20px; object-fit: cover;
+    border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--line); margin-bottom: 18px; }
+  .side h1 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; font-size: 2rem; line-height: 1.1;
+    margin: 0 0 8px; letter-spacing: -0.01em; }
+  .slogan { font-family: "Source Serif 4", Georgia, serif; font-style: italic; font-size: 1.12rem; color: var(--accent); margin: 0 0 6px; }
+  .role { color: var(--muted); font-size: 0.95rem; line-height: 1.5; margin: 0 0 22px; }
+  .menu { display: flex; flex-direction: column; gap: 2px; margin: 0 0 24px; padding: 0; list-style: none; }
+  .menu a { display: block; padding: 8px 12px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 500; }
+  .menu a:hover { background: var(--accent-soft); color: var(--accent); }
+  .menu a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .menu a:focus-visible, .links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+  .links a { display: inline-block; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted);
+    text-decoration: none; font-size: 0.85rem; font-weight: 500; background: var(--surface); }
+  .links a:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Sections: with JavaScript one shows at a time (chosen in the menu); without it, all show in order */
+  .panel { margin-bottom: 64px; }
+  .js .panel { display: none; margin-bottom: 0; }
+  .js .panel.active { display: block; animation: fade .25s ease-out; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .js .panel.active { animation: none; } }
+  .panel > h2 { font-family: "Source Serif 4", Georgia, serif; font-size: 1.9rem; font-weight: 600; line-height: 1.2; margin: 0 0 10px; }
+  .lede { color: var(--muted); font-size: 1.08rem; margin: 0 0 28px; }
+  .panel h3.sub { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin: 36px 0 14px; }
+
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; margin-bottom: 14px; }
   .card h3 a { color: inherit; text-decoration: none; }
   .card h3 a:hover { color: var(--accent); }
-  .card h3 {
-    font-family: "Source Serif 4", Georgia, serif;
-    font-size: 1.2rem;
-    font-weight: 600;
-    margin: 0 0 6px;
-  }
+  .card h3 { font-family: "Source Serif 4", Georgia, serif; font-size: 1.2rem; font-weight: 600; margin: 0 0 6px; }
   .card p:last-child { margin-bottom: 0; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .tags span {
-    font-size: 0.78rem;
-    padding: 2px 10px;
-    border-radius: 999px;
-    background: var(--accent-soft);
-    color: var(--accent);
-  }
-  /* Project cards open with a small, still picture of each clock's own scene */
+  .tags span { font-size: 0.78rem; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  /* Project cards open with a small, still picture of each project's own scene */
   .card.project { padding-top: 0; overflow: hidden; }
-  .thumb { display: block; height: clamp(96px, 18vw, 124px); margin: 0 -22px 18px; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .thumb { display: block; height: clamp(96px, 14vw, 124px); margin: 0 -22px 18px; overflow: hidden; border-bottom: 1px solid var(--line); }
   .thumb svg { display: block; width: 100%; height: 100%; transition: transform .6s ease; }
   .card.project:hover .thumb svg { transform: scale(1.03); }
   @media (prefers-reduced-motion: reduce) { .thumb svg { transition: none; } }
-  .meta { color: var(--muted); font-size: 0.92rem; }
-  /* Each group of personal projects (live clocks, auto-research) gets its own small heading */
-  .group { margin: 36px 0 6px; font-size: 1.12rem; font-weight: 600; }
-  section > .group:first-of-type { margin-top: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .grid .card { margin: 0; }
+  .meta { color: var(--muted); font-size: 0.92rem; margin-top: 16px; }
+  .points { padding-left: 1.2em; margin: 0 0 14px; }
+  .points li { margin-bottom: 8px; }
   footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; }
+
+  /* Phones and small windows: the sidebar becomes a header, and the menu a row of tabs that stays at the top */
+  @media (max-width: 860px) {
+    .layout { display: flex; flex-direction: column; padding: 28px 16px 40px; gap: 0; }
+    /* The sidebar's parts join the page flow, so the menu can stay at the top while the page scrolls;
+       the profile links come before the menu, so the tabs sit right above the section */
+    .side, .side nav { display: contents; }
+    .who { order: 1; } .role { order: 2; } .side .links { order: 3; } .menu { order: 4; } main { order: 5; }
+    .who { display: flex; gap: 16px; align-items: center; margin-bottom: 14px; }
+    .photo { width: 84px; height: 84px; border-radius: 16px; margin: 0; flex: none; }
+    .side h1 { font-size: 1.6rem; }
+    .role { margin-bottom: 14px; }
+    .menu { position: sticky; top: 0; z-index: 2; flex-direction: row; gap: 4px; margin: 0 -16px 28px; padding: 10px 16px;
+      background: var(--bg); border-bottom: 1px solid var(--line); overflow-x: auto; }
+    .menu a { white-space: nowrap; padding: 6px 12px; }
+    .side .links { margin-bottom: 16px; }
+    .panel > h2 { font-size: 1.6rem; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <img class="photo" src="images/rami.jpg" alt="Rami Albatal wearing Google Glass" width="160" height="160">
-    <div class="intro">
-    <h1>Rami Albatal</h1>
-    <p class="slogan">AI for things that matter</p>
+<script>document.documentElement.classList.add("js");</script>
+<div class="layout">
+  <aside class="side">
+    <div class="who">
+      <img class="photo" src="images/rami.jpg" alt="Rami Albatal wearing Google Glass" width="132" height="132">
+      <div>
+        <h1>Rami Albatal</h1>
+        <p class="slogan">AI for things that matter</p>
+      </div>
+    </div>
     <p class="role">Data scientist, Head of AI at Beamery, and researcher in lifelogging and AI.</p>
+    <nav aria-label="Sections">
+      <ul class="menu">
+        <li><a href="#bio">Bio</a></li>
+        <li><a href="#clocks">The clocks</a></li>
+        <li><a href="#autozip">autozip</a></li>
+      </ul>
+    </nav>
     <ul class="links">
       <li><a href="https://www.linkedin.com/in/ramialbatal">LinkedIn</a></li>
       <li><a href="https://scholar.google.com/citations?user=tuG6AlQAAAAJ">Google Scholar</a></li>
       <li><a href="https://github.com/ramialbatal">GitHub</a></li>
     </ul>
-    </div>
-  </header>
+  </aside>
+
   <main>
+    <section class="panel" id="bio" aria-labelledby="bio-h">
+      <h2 id="bio-h">Bio</h2>
+      <p>I build AI products that help people and organisations make better decisions. Today I lead AI at Beamery, where my team turns data about skills, roles and careers into practical tools for talent and workforce planning.</p>
+      <p>Before industry, I spent years in research, working on how machines can understand images and on lifelogging: capturing and making sense of the data people generate as they go about their lives. That background still shapes how I approach applied AI, with a focus on solid evaluation, real users and responsible use of personal data.</p>
 
-  <section>
-    <h2>About</h2>
-    <p>I build AI products that help people and organisations make better decisions. Today I lead AI at Beamery, where my team turns data about skills, roles and careers into practical tools for talent and workforce planning.</p>
-    <p>Before industry, I spent years in research, working on how machines can understand images and on lifelogging: capturing and making sense of the data people generate as they go about their lives. That background still shapes how I approach applied AI, with a focus on solid evaluation, real users and responsible use of personal data.</p>
-  </section>
-
-  <section>
-    <h2>AI leadership</h2>
-    <div class="card">
+      <h3 class="sub">AI leadership</h3>
+      <div class="card">
       <h3>Head of AI, Beamery</h3>
       <p>I lead the AI function at Beamery, a talent lifecycle platform used by large enterprises. The work spans strategy, research and engineering: shaping where AI adds real value for customers, growing the team, and taking models from prototype to production at scale.</p>
       <div class="tags"><span>AI strategy</span><span>Team leadership</span><span>Machine learning</span><span>Talent intelligence</span></div>
-    </div>
-  </section>
+      </div>
 
-  <section>
-    <h2>Research</h2>
-    <p>My research sits at the meeting point of computer vision, information retrieval and personal data. At Dublin City University I worked on lifelogging systems and helped organise the NTCIR Lifelog evaluation tasks, which give researchers shared datasets and benchmarks for searching personal lifelogs. Earlier, in Grenoble, I worked on automatic image annotation and visual concept detection. My publications are on <a href="https://scholar.google.com/citations?user=tuG6AlQAAAAJ">Google Scholar</a>.</p>
-  </section>
+      <h3 class="sub">Research</h3>
+      <p>My research sits at the meeting point of computer vision, information retrieval and personal data. At Dublin City University I worked on lifelogging systems and helped organise the NTCIR Lifelog evaluation tasks, which give researchers shared datasets and benchmarks for searching personal lifelogs. Earlier, in Grenoble, I worked on automatic image annotation and visual concept detection. My publications are on <a href="https://scholar.google.com/citations?user=tuG6AlQAAAAJ">Google Scholar</a>.</p>
+    </section>
 
-  <section>
-    <h2>Personal projects</h2>
-    <h3 class="group">Live clocks</h3>
-    <p>Five clocks, each answering one big question in plain words, second by second, from the latest official data.
-      They're open source, in English, French, Spanish and Arabic, and free to embed on any website.</p>
-    <div class="card project">
+    <section class="panel" id="clocks" aria-labelledby="clocks-h">
+      <h2 id="clocks-h">The clocks</h2>
+      <p class="lede">Five live clocks, each answering one big question in plain words, second by second, from the latest official data.
+        They're open source, in English, French, Spanish and Arabic, and free to embed on any website.</p>
+      <div class="grid">
+      <div class="card project">
       <a class="thumb" href="https://ramialbatal.github.io/emissions-clock/" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 600 110" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Factory chimneys releasing smoke under a hazy red sky"><defs><linearGradient id="em-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0b07"/><stop offset="0.55" stop-color="#4f1d0e"/><stop offset="1" stop-color="#a8481c"/></linearGradient><radialGradient id="em-glow"><stop offset="0" stop-color="#eb6a33" stop-opacity=".55"/><stop offset="1" stop-color="#eb6a33" stop-opacity="0"/></radialGradient><filter id="em-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs><rect width="600" height="110" fill="url(#em-sky)"/><circle cx="455" cy="70" r="60" fill="url(#em-glow)"/><circle cx="455" cy="70" r="17" fill="#e86a34" opacity=".6"/><g filter="url(#em-blur)"><ellipse cx="66" cy="44" rx="8" ry="6" fill="#3b2e2a" opacity="0.70"/><ellipse cx="78" cy="36" rx="12" ry="8" fill="#3b2e2a" opacity="0.59"/><ellipse cx="89" cy="27" rx="16" ry="10" fill="#3b2e2a" opacity="0.47"/><ellipse cx="100" cy="18" rx="20" ry="13" fill="#3b2e2a" opacity="0.36"/><ellipse cx="112" cy="10" rx="24" ry="15" fill="#3b2e2a" opacity="0.25"/><ellipse cx="134" cy="60" rx="8" ry="6" fill="#3b2e2a" opacity="0.70"/><ellipse cx="146" cy="52" rx="12" ry="8" fill="#3b2e2a" opacity="0.59"/><ellipse cx="157" cy="43" rx="16" ry="10" fill="#3b2e2a" opacity="0.47"/><ellipse cx="168" cy="34" rx="20" ry="13" fill="#3b2e2a" opacity="0.36"/><ellipse cx="180" cy="26" rx="24" ry="15" fill="#3b2e2a" opacity="0.25"/><ellipse cx="238" cy="36" rx="8" ry="6" fill="#3b2e2a" opacity="0.70"/><ellipse cx="250" cy="28" rx="12" ry="8" fill="#3b2e2a" opacity="0.59"/><ellipse cx="261" cy="19" rx="16" ry="10" fill="#3b2e2a" opacity="0.47"/><ellipse cx="272" cy="10" rx="20" ry="13" fill="#3b2e2a" opacity="0.36"/><ellipse cx="284" cy="2" rx="24" ry="15" fill="#3b2e2a" opacity="0.25"/><ellipse cx="324" cy="56" rx="8" ry="6" fill="#3b2e2a" opacity="0.70"/><ellipse cx="336" cy="48" rx="12" ry="8" fill="#3b2e2a" opacity="0.59"/><ellipse cx="347" cy="39" rx="16" ry="10" fill="#3b2e2a" opacity="0.47"/><ellipse cx="358" cy="30" rx="20" ry="13" fill="#3b2e2a" opacity="0.36"/><ellipse cx="370" cy="22" rx="24" ry="15" fill="#3b2e2a" opacity="0.25"/><ellipse cx="402" cy="46" rx="8" ry="6" fill="#3b2e2a" opacity="0.70"/><ellipse cx="414" cy="38" rx="12" ry="8" fill="#3b2e2a" opacity="0.59"/><ellipse cx="425" cy="29" rx="16" ry="10" fill="#3b2e2a" opacity="0.47"/><ellipse cx="436" cy="20" rx="20" ry="13" fill="#3b2e2a" opacity="0.36"/><ellipse cx="448" cy="12" rx="24" ry="15" fill="#3b2e2a" opacity="0.25"/><ellipse cx="526" cy="40" rx="8" ry="6" fill="#3b2e2a" opacity="0.70"/><ellipse cx="538" cy="32" rx="12" ry="8" fill="#3b2e2a" opacity="0.59"/><ellipse cx="549" cy="23" rx="16" ry="10" fill="#3b2e2a" opacity="0.47"/><ellipse cx="560" cy="14" rx="20" ry="13" fill="#3b2e2a" opacity="0.36"/><ellipse cx="572" cy="6" rx="24" ry="15" fill="#3b2e2a" opacity="0.25"/></g><g fill="#120806"><rect x="-10" y="86" width="77" height="11"/><rect x="63" y="78" width="86" height="19"/><rect x="145" y="87" width="42" height="10"/><rect x="183" y="87" width="104" height="10"/><rect x="283" y="79" width="82" height="18"/><rect x="361" y="74" width="43" height="23"/><rect x="400" y="85" width="100" height="12"/><rect x="496" y="87" width="40" height="10"/><rect x="532" y="82" width="91" height="15"/><path d="M56 96L57 50h6L64 96z"/><path d="M124 96L125 66h6L132 96z"/><path d="M228 96L229 42h6L236 96z"/><path d="M314 96L315 62h6L322 96z"/><path d="M392 96L393 52h6L400 96z"/><path d="M516 96L517 46h6L524 96z"/><path d="M170 96Q178 82 175 66h22Q194 82 202 96z"/><path d="M470 96Q478 82 475 66h22Q494 82 502 96z"/></g><rect y="96" width="600" height="14" fill="#2a140a"/></svg></a>
       <h3><a href="https://ramialbatal.github.io/emissions-clock/">Emissions Clock</a></h3>
       <p>A live clock that estimates how much CO&#8322; and methane the world and major emitting countries have released so far this year, second by second. It projects from official annual data, including the Global Carbon Budget.</p>
       <p class="links-row"><a href="https://ramialbatal.github.io/emissions-clock/">See it live</a> · <a href="https://github.com/ramialbatal/emissions-clock">Source code</a></p>
       <div class="tags"><span>Climate</span><span>Data visualisation</span><span>Open data</span></div>
-    </div>
-    <div class="card project">
+      </div>
+      <div class="card project">
       <a class="thumb" href="https://ramialbatal.github.io/renewables-clock/" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 600 110" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Wind turbines and solar panels on green hills under a warm sun"><defs><linearGradient id="re-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2231"/><stop offset="0.55" stop-color="#1d4f66"/><stop offset="1" stop-color="#e0b46c"/></linearGradient><radialGradient id="re-glow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs><rect width="600" height="110" fill="url(#re-sky)"/><circle cx="470" cy="64" r="56" fill="url(#re-glow)"/><circle cx="470" cy="64" r="14" fill="#ffecb4"/><path d="M0 110 L0 63.7 L10 63.1 L20 62.6 L30 62.2 L40 62.0 L50 62.0 L60 62.1 L70 62.4 L80 62.8 L90 63.4 L100 64.1 L110 64.9 L120 65.9 L130 67.0 L140 68.1 L150 69.3 L160 70.6 L170 71.9 L180 73.2 L190 74.5 L200 75.8 L210 77.1 L220 78.3 L230 79.4 L240 80.4 L250 81.3 L260 82.1 L270 82.8 L280 83.3 L290 83.7 L300 83.9 L310 84.0 L320 83.9 L330 83.7 L340 83.3 L350 82.7 L360 82.0 L370 81.2 L380 80.3 L390 79.2 L400 78.1 L410 76.9 L420 75.6 L430 74.4 L440 73.0 L450 71.7 L460 70.4 L470 69.2 L480 68.0 L490 66.8 L500 65.8 L510 64.8 L520 64.0 L530 63.3 L540 62.8 L550 62.4 L560 62.1 L570 62.0 L580 62.1 L590 62.3 L600 62.7 L600 110z" fill="#285854"/><rect y="82" width="600" height="10" fill="#4f8fa6" opacity=".8"/><path d="M0 110 L0 88.0 L10 89.1 L20 90.2 L30 91.3 L40 92.3 L50 93.3 L60 94.1 L70 94.8 L80 95.4 L90 95.7 L100 96.0 L110 96.0 L120 95.8 L130 95.5 L140 95.0 L150 94.4 L160 93.6 L170 92.7 L180 91.7 L190 90.7 L200 89.6 L210 88.5 L220 87.4 L230 86.3 L240 85.3 L250 84.4 L260 83.6 L270 83.0 L280 82.5 L290 82.2 L300 82.0 L310 82.0 L320 82.2 L330 82.6 L340 83.2 L350 83.9 L360 84.7 L370 85.6 L380 86.6 L390 87.7 L400 88.8 L410 89.9 L420 91.0 L430 92.1 L440 93.0 L450 93.9 L460 94.6 L470 95.2 L480 95.7 L490 95.9 L500 96.0 L510 95.9 L520 95.6 L530 95.2 L540 94.6 L550 93.9 L560 93.0 L570 92.0 L580 91.0 L590 89.9 L600 88.8 L600 110z" fill="#246b44"/><path d="M0 110 L0 103.8 L10 103.5 L20 103.1 L30 102.5 L40 101.9 L50 101.1 L60 100.3 L70 99.5 L80 98.8 L90 98.0 L100 97.4 L110 96.8 L120 96.4 L130 96.1 L140 96.0 L150 96.0 L160 96.2 L170 96.6 L180 97.1 L190 97.7 L200 98.4 L210 99.1 L220 99.9 L230 100.7 L240 101.5 L250 102.2 L260 102.8 L270 103.3 L280 103.7 L290 103.9 L300 104.0 L310 103.9 L320 103.7 L330 103.3 L340 102.8 L350 102.1 L360 101.4 L370 100.7 L380 99.9 L390 99.1 L400 98.3 L410 97.6 L420 97.0 L430 96.6 L440 96.2 L450 96.0 L460 96.0 L470 96.1 L480 96.4 L490 96.8 L500 97.4 L510 98.1 L520 98.8 L530 99.6 L540 100.4 L550 101.2 L560 101.9 L570 102.6 L580 103.1 L590 103.6 L600 103.8 L600 110z" fill="#2b8148"/><g stroke="#e4eeee" stroke-linecap="round"><line x1="90" y1="68" x2="90" y2="38" stroke-width="1.6"/><line x1="90" y1="38" x2="102.7" y2="42.6" stroke-width="1.3"/><line x1="90" y1="38" x2="79.7" y2="46.7" stroke-width="1.3"/><line x1="90" y1="38" x2="87.7" y2="24.7" stroke-width="1.3"/><circle cx="90" cy="38" r="1.6" fill="#e4eeee" stroke="none"/><line x1="200" y1="80" x2="200" y2="58" stroke-width="1.6"/><line x1="200" y1="58" x2="203.4" y2="67.3" stroke-width="1.3"/><line x1="200" y1="58" x2="190.3" y2="56.3" stroke-width="1.3"/><line x1="200" y1="58" x2="206.4" y2="50.4" stroke-width="1.3"/><circle cx="200" cy="58" r="1.6" fill="#e4eeee" stroke="none"/><line x1="300" y1="72" x2="300" y2="38" stroke-width="1.6"/><line x1="300" y1="38" x2="311.7" y2="47.8" stroke-width="1.3"/><line x1="300" y1="38" x2="285.6" y2="43.2" stroke-width="1.3"/><line x1="300" y1="38" x2="302.7" y2="22.9" stroke-width="1.3"/><circle cx="300" cy="38" r="1.6" fill="#e4eeee" stroke="none"/><line x1="390" y1="82" x2="390" y2="62" stroke-width="1.6"/><line x1="390" y1="62" x2="399.0" y2="62.8" stroke-width="1.3"/><line x1="390" y1="62" x2="384.8" y2="69.4" stroke-width="1.3"/><line x1="390" y1="62" x2="386.2" y2="53.8" stroke-width="1.3"/><circle cx="390" cy="62" r="1.6" fill="#e4eeee" stroke="none"/><line x1="560" y1="74" x2="560" y2="48" stroke-width="1.6"/><line x1="560" y1="48" x2="566.7" y2="57.6" stroke-width="1.3"/><line x1="560" y1="48" x2="548.3" y2="49.0" stroke-width="1.3"/><line x1="560" y1="48" x2="564.9" y2="37.4" stroke-width="1.3"/><circle cx="560" cy="48" r="1.6" fill="#e4eeee" stroke="none"/></g><g fill="#3a5f9a" stroke="#cfe0ef" stroke-width=".6" stroke-opacity=".7"><path d="M20 102l3 -7h13l-3 7z"/><path d="M37 102l3 -7h13l-3 7z"/><path d="M54 102l3 -7h13l-3 7z"/><path d="M71 102l3 -7h13l-3 7z"/></g></svg></a>
       <h3><a href="https://ramialbatal.github.io/renewables-clock/">Renewables Clock</a></h3>
       <p>The other side of the story: a live clock of the electricity the world and major economies are generating from solar, wind, hydro and other renewables this year, and what share of their power it makes up. It uses the same method as the Emissions Clock, from Ember and Energy Institute data.</p>
       <p class="links-row"><a href="https://ramialbatal.github.io/renewables-clock/">See it live</a> · <a href="https://github.com/ramialbatal/renewables-clock">Source code</a></p>
       <div class="tags"><span>Energy</span><span>Climate</span><span>Open data</span></div>
-    </div>
-    <div class="card project">
+      </div>
+      <div class="card project">
       <a class="thumb" href="https://ramialbatal.github.io/jobs-clock/" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 600 110" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A town at sunrise with lit office windows, a crane and people walking to work"><defs><linearGradient id="jo-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#090e20"/><stop offset="0.55" stop-color="#22325f"/><stop offset="1" stop-color="#d2845c"/></linearGradient><radialGradient id="jo-glow"><stop offset="0" stop-color="#ffbe7c" stop-opacity=".55"/><stop offset="1" stop-color="#ffbe7c" stop-opacity="0"/></radialGradient></defs><rect width="600" height="110" fill="url(#jo-sky)"/><circle cx="548" cy="96" r="60" fill="url(#jo-glow)"/><path d="M532 96a16 16 0 0 1 32 0z" fill="#ffd696"/><g fill="#232b4e"><rect x="-10" y="46" width="39" height="50"/><rect x="25" y="61" width="31" height="35"/><rect x="52" y="47" width="34" height="49"/><rect x="82" y="59" width="40" height="37"/><rect x="118" y="55" width="25" height="41"/><rect x="139" y="32" width="31" height="64"/><rect x="166" y="38" width="27" height="58"/><rect x="189" y="56" width="37" height="40"/><rect x="222" y="47" width="38" height="49"/><rect x="256" y="49" width="20" height="47"/><rect x="272" y="45" width="33" height="51"/><rect x="301" y="38" width="25" height="58"/><rect x="322" y="58" width="25" height="38"/><rect x="343" y="34" width="24" height="62"/><rect x="363" y="54" width="24" height="42"/><rect x="383" y="62" width="20" height="34"/><rect x="399" y="49" width="26" height="47"/><rect x="421" y="52" width="25" height="44"/><rect x="442" y="42" width="29" height="54"/><rect x="467" y="49" width="26" height="47"/><rect x="489" y="50" width="25" height="46"/></g><g fill="#0d1020"><rect x="-6" y="55" width="38" height="42"/><rect x="38" y="63" width="27" height="34"/><rect x="70" y="72" width="35" height="25"/><rect x="110" y="69" width="31" height="28"/><rect x="149" y="65" width="39" height="32"/><rect x="194" y="64" width="45" height="33"/><rect x="244" y="52" width="28" height="45"/><rect x="277" y="57" width="36" height="40"/><rect x="321" y="48" width="28" height="49"/><rect x="353" y="71" width="31" height="26"/><rect x="387" y="61" width="44" height="36"/><rect x="435" y="69" width="30" height="28"/><rect x="470" y="50" width="41" height="47"/></g><g fill="#ffcc78" opacity=".9"><rect x="-1" y="61" width="2.4" height="3.2"/><rect x="5" y="61" width="2.4" height="3.2"/><rect x="17" y="61" width="2.4" height="3.2"/><rect x="23" y="61" width="2.4" height="3.2"/><rect x="23" y="68" width="2.4" height="3.2"/><rect x="-1" y="75" width="2.4" height="3.2"/><rect x="5" y="75" width="2.4" height="3.2"/><rect x="17" y="75" width="2.4" height="3.2"/><rect x="-1" y="82" width="2.4" height="3.2"/><rect x="5" y="82" width="2.4" height="3.2"/><rect x="23" y="82" width="2.4" height="3.2"/><rect x="-1" y="89" width="2.4" height="3.2"/><rect x="11" y="89" width="2.4" height="3.2"/><rect x="17" y="89" width="2.4" height="3.2"/><rect x="55" y="69" width="2.4" height="3.2"/><rect x="43" y="76" width="2.4" height="3.2"/><rect x="55" y="83" width="2.4" height="3.2"/><rect x="87" y="78" width="2.4" height="3.2"/><rect x="99" y="78" width="2.4" height="3.2"/><rect x="75" y="85" width="2.4" height="3.2"/><rect x="81" y="85" width="2.4" height="3.2"/><rect x="93" y="85" width="2.4" height="3.2"/><rect x="127" y="75" width="2.4" height="3.2"/><rect x="121" y="82" width="2.4" height="3.2"/><rect x="115" y="89" width="2.4" height="3.2"/><rect x="127" y="89" width="2.4" height="3.2"/><rect x="133" y="89" width="2.4" height="3.2"/><rect x="154" y="71" width="2.4" height="3.2"/><rect x="166" y="71" width="2.4" height="3.2"/><rect x="154" y="78" width="2.4" height="3.2"/><rect x="154" y="85" width="2.4" height="3.2"/><rect x="166" y="85" width="2.4" height="3.2"/><rect x="178" y="85" width="2.4" height="3.2"/><rect x="229" y="70" width="2.4" height="3.2"/><rect x="199" y="77" width="2.4" height="3.2"/><rect x="205" y="77" width="2.4" height="3.2"/><rect x="211" y="77" width="2.4" height="3.2"/><rect x="205" y="84" width="2.4" height="3.2"/><rect x="211" y="84" width="2.4" height="3.2"/><rect x="217" y="84" width="2.4" height="3.2"/><rect x="249" y="65" width="2.4" height="3.2"/><rect x="261" y="65" width="2.4" height="3.2"/><rect x="249" y="79" width="2.4" height="3.2"/><rect x="255" y="86" width="2.4" height="3.2"/><rect x="306" y="63" width="2.4" height="3.2"/><rect x="300" y="70" width="2.4" height="3.2"/><rect x="288" y="84" width="2.4" height="3.2"/><rect x="326" y="54" width="2.4" height="3.2"/><rect x="326" y="75" width="2.4" height="3.2"/><rect x="332" y="75" width="2.4" height="3.2"/><rect x="332" y="82" width="2.4" height="3.2"/><rect x="332" y="89" width="2.4" height="3.2"/><rect x="364" y="77" width="2.4" height="3.2"/><rect x="364" y="84" width="2.4" height="3.2"/><rect x="370" y="84" width="2.4" height="3.2"/><rect x="392" y="67" width="2.4" height="3.2"/><rect x="404" y="67" width="2.4" height="3.2"/><rect x="410" y="67" width="2.4" height="3.2"/><rect x="416" y="67" width="2.4" height="3.2"/><rect x="422" y="67" width="2.4" height="3.2"/><rect x="392" y="74" width="2.4" height="3.2"/><rect x="404" y="74" width="2.4" height="3.2"/><rect x="410" y="74" width="2.4" height="3.2"/><rect x="422" y="74" width="2.4" height="3.2"/><rect x="398" y="81" width="2.4" height="3.2"/><rect x="422" y="81" width="2.4" height="3.2"/><rect x="404" y="88" width="2.4" height="3.2"/><rect x="410" y="88" width="2.4" height="3.2"/><rect x="440" y="75" width="2.4" height="3.2"/><rect x="452" y="75" width="2.4" height="3.2"/><rect x="458" y="75" width="2.4" height="3.2"/><rect x="452" y="82" width="2.4" height="3.2"/><rect x="446" y="89" width="2.4" height="3.2"/><rect x="458" y="89" width="2.4" height="3.2"/><rect x="475" y="56" width="2.4" height="3.2"/><rect x="487" y="56" width="2.4" height="3.2"/><rect x="505" y="56" width="2.4" height="3.2"/><rect x="475" y="63" width="2.4" height="3.2"/><rect x="481" y="63" width="2.4" height="3.2"/><rect x="493" y="63" width="2.4" height="3.2"/><rect x="505" y="63" width="2.4" height="3.2"/><rect x="475" y="70" width="2.4" height="3.2"/><rect x="493" y="70" width="2.4" height="3.2"/><rect x="499" y="70" width="2.4" height="3.2"/><rect x="505" y="70" width="2.4" height="3.2"/><rect x="475" y="77" width="2.4" height="3.2"/><rect x="493" y="77" width="2.4" height="3.2"/><rect x="505" y="77" width="2.4" height="3.2"/><rect x="493" y="84" width="2.4" height="3.2"/></g><g stroke="#e6aa3c" stroke-width="1.6" fill="none"><path d="M258 52V30M246 30H304"/><path d="M258 24L304 30M258 24L246 30" stroke-width=".8"/><path d="M290 30v14" stroke="#d8d8e0" stroke-width=".8"/></g><rect x="286" y="44" width="8" height="4" fill="#e6aa3c"/><path d="M500 96Q530 87 600 89V96z" fill="#465a2c"/><rect y="96" width="600" height="14" fill="#151827"/><g><circle cx="40" cy="83" r="2.2" fill="#d9a37c"/><rect x="37.8" y="85.5" width="4.4" height="6.5" rx="1.4" fill="#5b8def"/><path d="M40 91.5l-2 4.5M40 91.5l2 4.5" stroke="#1b1f33" stroke-width="1.4" stroke-linecap="round"/></g><g><circle cx="91" cy="83" r="2.2" fill="#d9a37c"/><rect x="88.8" y="85.5" width="4.4" height="6.5" rx="1.4" fill="#e0645a"/><path d="M91 91.5l-2 4.5M91 91.5l2 4.5" stroke="#1b1f33" stroke-width="1.4" stroke-linecap="round"/></g><g><circle cx="127" cy="83" r="2.2" fill="#d9a37c"/><rect x="124.8" y="85.5" width="4.4" height="6.5" rx="1.4" fill="#4fbf7f"/><path d="M127 91.5l-2 4.5M127 91.5l2 4.5" stroke="#1b1f33" stroke-width="1.4" stroke-linecap="round"/></g><g><circle cx="176" cy="83" r="2.2" fill="#d9a37c"/><rect x="173.8" y="85.5" width="4.4" height="6.5" rx="1.4" fill="#f0c24a"/><path d="M176 91.5l-2 4.5M176 91.5l2 4.5" stroke="#1b1f33" stroke-width="1.4" stroke-linecap="round"/></g><g><circle cx="232" cy="83" r="2.2" fill="#d9a37c"/><rect x="229.8" y="85.5" width="4.4" height="6.5" rx="1.4" fill="#c58af0"/><path d="M232 91.5l-2 4.5M232 91.5l2 4.5" stroke="#1b1f33" stroke-width="1.4" stroke-linecap="round"/></g><g><circle cx="289" cy="83" r="2.2" fill="#d9a37c"/><rect x="286.8" y="85.5" width="4.4" height="6.5" rx="1.4" fill="#e8edf2"/><path d="M289 91.5l-2 4.5M289 91.5l2 4.5" stroke="#1b1f33" stroke-width="1.4" stroke-linecap="round"/></g><g><circle cx="341" cy="83" r="2.2" fill="#d9a37c"/><rect x="338.8" y="85.5" width="4.4" height="6.5" rx="1.4" fill="#5b8def"/><path d="M341 91.5l-2 4.5M341 91.5l2 4.5" stroke="#1b1f33" stroke-width="1.4" stroke-linecap="round"/></g><g><circle cx="401" cy="83" r="2.2" fill="#d9a37c"/><rect x="398.8" y="85.5" width="4.4" height="6.5" rx="1.4" fill="#e0645a"/><path d="M401 91.5l-2 4.5M401 91.5l2 4.5" stroke="#1b1f33" stroke-width="1.4" stroke-linecap="round"/></g><g><circle cx="446" cy="83" r="2.2" fill="#d9a37c"/><rect x="443.8" y="85.5" width="4.4" height="6.5" rx="1.4" fill="#4fbf7f"/><path d="M446 91.5l-2 4.5M446 91.5l2 4.5" stroke="#1b1f33" stroke-width="1.4" stroke-linecap="round"/></g></svg></a>
       <h3><a href="https://ramialbatal.github.io/jobs-clock/">Jobs Clock</a></h3>
       <p>A live clock of the net new jobs the world and major economies are adding this year, next to the number of people still looking for work. It is built on the International Labour Organization's modelled estimates.</p>
       <p class="links-row"><a href="https://ramialbatal.github.io/jobs-clock/">See it live</a> · <a href="https://github.com/ramialbatal/jobs-clock">Source code</a></p>
       <div class="tags"><span>Work</span><span>Economy</span><span>Open data</span></div>
-    </div>
-    <div class="card project">
+      </div>
+      <div class="card project">
       <a class="thumb" href="https://ramialbatal.github.io/peace-clock/" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 600 110" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A city at night under searchlights and drones, with a white dove flying across"><defs><linearGradient id="pc-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07091a"/><stop offset="0.62" stop-color="#1b2040"/><stop offset="1" stop-color="#7a4e4a"/></linearGradient><radialGradient id="pc-dawn"><stop offset="0" stop-color="#ffbe8c" stop-opacity=".45"/><stop offset="1" stop-color="#ffbe8c" stop-opacity="0"/></radialGradient><linearGradient id="pc-beam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#dce6ff" stop-opacity=".22"/><stop offset="1" stop-color="#dce6ff" stop-opacity="0"/></linearGradient></defs><rect width="600" height="110" fill="url(#pc-sky)"/><ellipse cx="300" cy="104" rx="330" ry="46" fill="url(#pc-dawn)"/><rect x="474" y="41" width="1" height="1" fill="#e6ebff" opacity=".6"/><rect x="273" y="10" width="1" height="1" fill="#e6ebff" opacity=".4"/><rect x="6" y="23" width="1" height="1" fill="#e6ebff" opacity=".8"/><rect x="474" y="40" width="1" height="1" fill="#e6ebff" opacity=".4"/><rect x="342" y="37" width="1" height="1" fill="#e6ebff" opacity=".8"/><rect x="41" y="48" width="1" height="1" fill="#e6ebff" opacity=".6"/><rect x="173" y="47" width="1" height="1" fill="#e6ebff" opacity=".6"/><rect x="432" y="12" width="1" height="1" fill="#e6ebff" opacity=".4"/><rect x="243" y="5" width="1" height="1" fill="#e6ebff" opacity=".4"/><rect x="135" y="34" width="1" height="1" fill="#e6ebff" opacity=".8"/><rect x="64" y="51" width="1" height="1" fill="#e6ebff" opacity=".8"/><rect x="392" y="52" width="1" height="1" fill="#e6ebff" opacity=".8"/><rect x="104" y="20" width="1" height="1" fill="#e6ebff" opacity=".4"/><rect x="229" y="48" width="1" height="1" fill="#e6ebff" opacity=".6"/><rect x="89" y="51" width="1" height="1" fill="#e6ebff" opacity=".6"/><rect x="214" y="27" width="1" height="1" fill="#e6ebff" opacity=".6"/><rect x="349" y="53" width="1" height="1" fill="#e6ebff" opacity=".4"/><rect x="204" y="47" width="1" height="1" fill="#e6ebff" opacity=".4"/><rect x="421" y="5" width="1" height="1" fill="#e6ebff" opacity=".6"/><rect x="503" y="10" width="1" height="1" fill="#e6ebff" opacity=".4"/><rect x="242" y="29" width="1" height="1" fill="#e6ebff" opacity=".8"/><rect x="114" y="40" width="1" height="1" fill="#e6ebff" opacity=".4"/><rect x="124" y="50" width="1" height="1" fill="#e6ebff" opacity=".8"/><rect x="202" y="14" width="1" height="1" fill="#e6ebff" opacity=".6"/><rect x="8" y="7" width="1" height="1" fill="#e6ebff" opacity=".4"/><rect x="552" y="3" width="1" height="1" fill="#e6ebff" opacity=".8"/><rect x="86" y="38" width="1" height="1" fill="#e6ebff" opacity=".6"/><rect x="550" y="14" width="1" height="1" fill="#e6ebff" opacity=".6"/><rect x="70" y="27" width="1" height="1" fill="#e6ebff" opacity=".4"/><rect x="95" y="46" width="1" height="1" fill="#e6ebff" opacity=".8"/><rect x="148" y="13" width="1" height="1" fill="#e6ebff" opacity=".8"/><rect x="42" y="5" width="1" height="1" fill="#e6ebff" opacity=".6"/><rect x="568" y="45" width="1" height="1" fill="#e6ebff" opacity=".8"/><rect x="152" y="49" width="1" height="1" fill="#e6ebff" opacity=".6"/><rect x="589" y="4" width="1" height="1" fill="#e6ebff" opacity=".4"/><rect x="412" y="17" width="1" height="1" fill="#e6ebff" opacity=".4"/><rect x="517" y="4" width="1" height="1" fill="#e6ebff" opacity=".8"/><rect x="374" y="45" width="1" height="1" fill="#e6ebff" opacity=".8"/><rect x="578" y="51" width="1" height="1" fill="#e6ebff" opacity=".8"/><rect x="88" y="24" width="1" height="1" fill="#e6ebff" opacity=".4"/><rect x="598" y="25" width="1" height="1" fill="#e6ebff" opacity=".6"/><rect x="215" y="27" width="1" height="1" fill="#e6ebff" opacity=".4"/><rect x="588" y="49" width="1" height="1" fill="#e6ebff" opacity=".4"/><rect x="388" y="53" width="1" height="1" fill="#e6ebff" opacity=".8"/><rect x="336" y="2" width="1" height="1" fill="#e6ebff" opacity=".6"/><rect x="114" y="15" width="1" height="1" fill="#e6ebff" opacity=".4"/><rect x="454" y="19" width="1" height="1" fill="#e6ebff" opacity=".6"/><rect x="90" y="21" width="1" height="1" fill="#e6ebff" opacity=".8"/><rect x="291" y="8" width="1" height="1" fill="#e6ebff" opacity=".8"/><rect x="56" y="3" width="1" height="1" fill="#e6ebff" opacity=".6"/><rect x="573" y="53" width="1" height="1" fill="#e6ebff" opacity=".6"/><rect x="509" y="24" width="1" height="1" fill="#e6ebff" opacity=".8"/><rect x="254" y="38" width="1" height="1" fill="#e6ebff" opacity=".8"/><rect x="67" y="29" width="1" height="1" fill="#e6ebff" opacity=".8"/><rect x="236" y="8" width="1" height="1" fill="#e6ebff" opacity=".6"/><rect x="522" y="25" width="1" height="1" fill="#e6ebff" opacity=".8"/><rect x="378" y="10" width="1" height="1" fill="#e6ebff" opacity=".8"/><rect x="297" y="12" width="1" height="1" fill="#e6ebff" opacity=".8"/><rect x="265" y="3" width="1" height="1" fill="#e6ebff" opacity=".4"/><rect x="176" y="18" width="1" height="1" fill="#e6ebff" opacity=".4"/><path d="M120 96L60 0h22z" fill="url(#pc-beam)"/><path d="M470 96L530 0h-22z" fill="url(#pc-beam)"/><g fill="#1d2140"><rect x="-10" y="51" width="21" height="45"/><rect x="8" y="70" width="22" height="26"/><rect x="27" y="69" width="19" height="27"/><rect x="43" y="64" width="32" height="32"/><rect x="72" y="61" width="30" height="35"/><rect x="99" y="59" width="18" height="37"/><rect x="114" y="66" width="27" height="30"/><rect x="138" y="53" width="33" height="43"/><rect x="168" y="66" width="26" height="30"/><rect x="191" y="47" width="20" height="49"/><rect x="208" y="61" width="35" height="35"/><rect x="240" y="68" width="21" height="28"/><rect x="258" y="56" width="31" height="40"/><rect x="286" y="48" width="22" height="48"/><rect x="305" y="46" width="35" height="50"/><rect x="337" y="52" width="30" height="44"/><rect x="364" y="49" width="23" height="47"/><rect x="384" y="46" width="26" height="50"/><rect x="407" y="59" width="33" height="37"/><rect x="437" y="69" width="21" height="27"/><rect x="455" y="54" width="26" height="42"/><rect x="478" y="65" width="22" height="31"/><rect x="497" y="65" width="20" height="31"/><rect x="514" y="70" width="25" height="26"/><rect x="536" y="65" width="24" height="31"/><rect x="557" y="56" width="33" height="40"/><rect x="587" y="53" width="36" height="43"/></g><g fill="#0b0c14"><path d="M-6 96 L-6 76 L2 75 L10 77 L19 72 L27 76 L35 69 L35 96z"/><rect x="42" y="62" width="24" height="35"/><path d="M73 96 L73 76 L81 77 L89 66 L96 76 L104 75 L112 66 L112 96z"/><path d="M116 96 L116 79 L122 77 L128 75 L135 75 L141 73 L147 69 L147 96z"/><path d="M149 96 L149 62 L158 74 L166 74 L175 63 L183 63 L192 67 L192 96z"/><path d="M194 96 L194 58 L203 56 L211 67 L220 71 L228 73 L237 73 L237 96z"/><rect x="242" y="58" width="24" height="39"/><rect x="268" y="60" width="26" height="37"/><rect x="296" y="64" width="27" height="33"/><rect x="325" y="70" width="24" height="27"/><rect x="355" y="66" width="38" height="31"/><rect x="398" y="58" width="30" height="39"/><rect x="433" y="68" width="44" height="29"/><path d="M479 96 L479 78 L485 78 L492 81 L498 74 L505 73 L511 76 L511 96z"/><rect x="514" y="59" width="47" height="38"/><rect x="564" y="78" width="42" height="19"/></g><g fill="#ffc478" opacity=".85"><rect x="58" y="74" width="2.2" height="3"/><rect x="258" y="63" width="2.2" height="3"/><rect x="300" y="69" width="2.2" height="3"/><rect x="306" y="76" width="2.2" height="3"/><rect x="329" y="89" width="2.2" height="3"/><rect x="365" y="71" width="2.2" height="3"/><rect x="383" y="71" width="2.2" height="3"/><rect x="408" y="63" width="2.2" height="3"/><rect x="402" y="84" width="2.2" height="3"/><rect x="408" y="84" width="2.2" height="3"/><rect x="420" y="84" width="2.2" height="3"/><rect x="536" y="64" width="2.2" height="3"/><rect x="518" y="85" width="2.2" height="3"/><rect x="598" y="83" width="2.2" height="3"/><rect x="592" y="90" width="2.2" height="3"/></g><g stroke="#0a0c14" stroke-width="1.4"><path d="M145 32l10 4M155 32l-10 4"/></g><rect x="149.2" y="36" width="1.6" height="1.6" fill="#ff4a4a"/><g stroke="#0a0c14" stroke-width="1.4"><path d="M207 22l10 4M217 22l-10 4"/></g><rect x="211.2" y="26" width="1.6" height="1.6" fill="#ff4a4a"/><g stroke="#0a0c14" stroke-width="1.4"><path d="M405 28l10 4M415 28l-10 4"/></g><rect x="409.2" y="32" width="1.6" height="1.6" fill="#ff4a4a"/><g stroke="#0a0c14" stroke-width="1.4"><path d="M465 40l10 4M475 40l-10 4"/></g><rect x="469.2" y="44" width="1.6" height="1.6" fill="#ff4a4a"/><g transform="translate(277 14) scale(.95)"><path fill="#c9cfdd" d="M19 17 C20 9 25 3.5 31 1 C30.5 6.5 28 12 24.5 17 Z"/> <path fill="#f7f8fc" d="M1.5 21.5 C7 18.5 13 17 20 17.2 C25.5 17.4 29 16 31.6 13.4 C33.2 11.8 35.6 11.8 36.6 13.4 L40.2 14.6 L36.4 15.8 C34.6 20.2 29.4 23.4 22 24.2 C15 25 9 24 4.6 22.8 L0 25.6 Z"/> <path fill="#f7f8fc" d="M12.6 20.6 C11.8 11 7.5 5.2 1.8 1.6 C9.6 2 16.6 6.4 20.4 12.4 C21.8 14.6 22.6 17.4 22.8 20.6 Z"/> <circle cx="34.6" cy="13.6" r=".75" fill="#1b2040"/> <path d="M39.6 15 C42 16 44 17.6 45.6 19.6" stroke="#86c07a" stroke-width="1" fill="none" stroke-linecap="round"/> <ellipse cx="42.2" cy="15.6" rx="1.8" ry=".75" transform="rotate(-25 42.2 15.6)" fill="#86c07a"/> <ellipse cx="44.4" cy="19.8" rx="1.8" ry=".75" transform="rotate(35 44.4 19.8)" fill="#86c07a"/> <ellipse cx="41.8" cy="18.6" rx="1.6" ry=".7" transform="rotate(60 41.8 18.6)" fill="#86c07a"/></g><rect y="96" width="600" height="14" fill="#14141e"/></svg></a>
       <h3><a href="https://ramialbatal.github.io/peace-clock/">Peace Clock</a></h3>
       <p>A live clock of what the world spends on the military, second by second, next to the lives lost to war and what the same money could pay for. It uses SIPRI's military spending figures and the Uppsala Conflict Data Program.</p>
       <p class="links-row"><a href="https://ramialbatal.github.io/peace-clock/">See it live</a> · <a href="https://github.com/ramialbatal/peace-clock">Source code</a></p>
       <div class="tags"><span>Peace</span><span>Conflict</span><span>Open data</span></div>
-    </div>
-    <div class="card project">
+      </div>
+      <div class="card project">
       <a class="thumb" href="https://ramialbatal.github.io/warming-clock/" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 600 110" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A blazing sun low over dry hills, with a bare tree, cracked ground and wildfire smoke"><defs><linearGradient id="wa-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#260e08"/><stop offset="0.55" stop-color="#8c3414"/><stop offset="1" stop-color="#f4a046"/></linearGradient><radialGradient id="wa-sun"><stop offset="0.3" stop-color="#ffd678" stop-opacity=".7"/><stop offset="1" stop-color="#ff963c" stop-opacity="0"/></radialGradient><radialGradient id="wa-fire"><stop offset="0" stop-color="#ff7828" stop-opacity=".8"/><stop offset="1" stop-color="#ff5a1e" stop-opacity="0"/></radialGradient><radialGradient id="wa-smoke"><stop offset="0" stop-color="#5a463e" stop-opacity=".75"/><stop offset="1" stop-color="#5a463e" stop-opacity="0"/></radialGradient></defs><rect width="600" height="110" fill="url(#wa-sky)"/><circle cx="450" cy="72" r="60" fill="url(#wa-sun)"/><circle cx="450" cy="72" r="15" fill="#ffecbe"/><g fill="url(#wa-smoke)"><circle cx="78" cy="58" r="14"/><circle cx="86" cy="42" r="18"/><circle cx="98" cy="24" r="22"/><circle cx="530" cy="60" r="13"/><circle cx="538" cy="44" r="17"/><circle cx="550" cy="26" r="21"/></g><path d="M0 80 Q60 66 130 74 T260 72 T400 70 T520 66 T600 72 V110 H0Z" fill="#783e20"/><circle cx="74" cy="73" r="12" fill="url(#wa-fire)"/><circle cx="526" cy="68" r="12" fill="url(#wa-fire)"/><path d="M0 88 Q90 78 200 84 T420 82 T600 84 V110 H0Z" fill="#562c18"/><path d="M0 94 H600 V110 H0Z" fill="#341b0f"/><g stroke="#140a05" stroke-width="1.2" fill="none" stroke-linecap="round"><path d="M40 100 l14 3 l10 -2 l12 4"/><path d="M230 98 l12 4 l14 -3 l9 3"/><path d="M380 102 l13 -2 l11 4 l14 -1"/><path d="M520 99 l12 3 l12 -2"/></g><g stroke="#1e100a" stroke-linecap="round" fill="none"><path d="M162 92 V70" stroke-width="3"/><path d="M162 76 L152 64 M162 72 L172 60 M152 64 L147 57 M152 64 L156 56 M172 60 L169 52 M172 60 L178 54" stroke-width="1.6"/></g><g stroke="#ffe6be" stroke-opacity=".12" fill="none"><path d="M0 64 Q75 61 150 64 T300 64 T450 64 T600 64"/><path d="M0 57 Q75 54 150 57 T300 57 T450 57 T600 57"/></g></svg></a>
       <h3><a href="https://ramialbatal.github.io/warming-clock/">Warming Clock</a></h3>
       <p>How much hotter the world is than before industry, from the latest official temperatures, next to the Paris limits of 1.5°C and 2°C, with a live countdown at today's pace. It uses Copernicus temperature data for the world and 26 countries.</p>
       <p class="links-row"><a href="https://ramialbatal.github.io/warming-clock/">See it live</a> · <a href="https://github.com/ramialbatal/warming-clock">Source code</a></p>
       <div class="tags"><span>Climate</span><span>Temperature</span><span>Open data</span></div>
-    </div>
-    <p class="meta">The clocks share an open toolkit, <a href="https://github.com/ramialbatal/clock-core">clock-core</a>,
+      </div>
+      </div>
+      <p class="meta">The clocks share an open toolkit, <a href="https://github.com/ramialbatal/clock-core">clock-core</a>,
       with notes on how they're built and how to add a new one.</p>
-    <h3 class="group">Auto-research</h3>
-    <div class="card project">
-      <a class="thumb" href="https://github.com/ramialbatal/autozip" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 600 110" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The autozip wordmark: smaller zip files, found by AI agents"><rect width="600" height="110" fill="#0d1117"/><svg x="170" y="8" width="260" height="94" viewBox="380 70 440 200" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><defs><linearGradient id="az-teeth" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2c5ff"/><stop offset="1" stop-color="#8250df"/></linearGradient><linearGradient id="az-word" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d2a8ff"/><stop offset="1" stop-color="#a371f7"/></linearGradient></defs> <text x="600" y="196" text-anchor="middle" font-size="140" font-weight="800" letter-spacing="-3" fill="#f0f6fc">auto<tspan fill="url(#az-word)">zip</tspan></text> <rect x="400.2" y="217.8" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(19.2 406.2 223.8)"/> <rect x="418.7" y="233.2" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(16.0 424.7 239.2)"/> <rect x="441.0" y="229.7" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(12.9 447.0 235.7)"/> <rect x="458.1" y="242.4" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(9.8 464.1 248.4)"/> <rect x="477.2" y="236.2" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(6.9 483.2 242.2)"/> <rect x="493.2" y="246.9" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(4.1 499.2 252.9)"/> <rect x="509.5" y="238.8" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(1.5 515.5 244.8)"/> <rect x="524.4" y="247.9" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-1.0 530.4 253.9)"/> <rect x="538.2" y="238.4" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-3.4 544.2 244.4)"/> <rect x="552.3" y="246.4" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-5.6 558.3 252.4)"/> <rect x="563.8" y="236.0" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-7.6 569.8 242.0)"/> <rect x="577.1" y="243.2" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-9.6 583.1 249.2)"/> <rect x="586.6" y="232.3" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-11.4 592.6 238.3)"/> <rect x="599.1" y="238.9" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-13.1 605.1 244.9)"/> <rect x="607.0" y="227.7" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-14.7 613.0 233.7)"/> <rect x="618.8" y="233.8" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-16.1 624.8 239.8)"/> <rect x="625.1" y="222.5" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-17.5 631.1 228.5)"/> <rect x="636.3" y="228.4" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-18.7 642.3 234.4)"/> <rect x="641.2" y="217.2" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-19.9 647.2 223.2)"/> <rect x="651.8" y="222.8" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-21.0 657.8 228.8)"/> <polygon points="686.2,194.9 658.1,206.6 679.6,224.6" fill="#ffffff"/></svg></svg></a>
-      <h3><a href="https://github.com/ramialbatal/autozip">autozip</a></h3>
-      <p>A small lab that runs itself: AI agents run compression experiments one after another, overnight, to build a better zip encoder. Each round, an agent tries one idea; a fixed referee checks that every file still unzips byte for byte, times it and scores it. The goal is zip files smaller than Google's zopfli, in half of its time, that still open in any unzip tool.</p>
-      <p class="links-row"><a href="https://github.com/ramialbatal/autozip">See the project</a> · <a href="https://github.com/ramialbatal/autozip/blob/main/results.tsv">Every experiment</a></p>
-      <div class="tags"><span>AI agents</span><span>Compression</span><span>Open source</span></div>
-    </div>
-  </section>
+    </section>
 
+    <section class="panel" id="autozip" aria-labelledby="autozip-h">
+      <h2 id="autozip-h">autozip</h2>
+      <p class="lede">An auto-research project: AI agents build a better zip, on their own, one experiment after another.</p>
+      <div class="card project">
+        <a class="thumb" href="https://github.com/ramialbatal/autozip" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 600 110" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The autozip wordmark: smaller zip files, found by AI agents"><rect width="600" height="110" fill="#0d1117"/><svg x="170" y="8" width="260" height="94" viewBox="380 70 440 200" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><defs><linearGradient id="az-teeth" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2c5ff"/><stop offset="1" stop-color="#8250df"/></linearGradient><linearGradient id="az-word" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d2a8ff"/><stop offset="1" stop-color="#a371f7"/></linearGradient></defs> <text x="600" y="196" text-anchor="middle" font-size="140" font-weight="800" letter-spacing="-3" fill="#f0f6fc">auto<tspan fill="url(#az-word)">zip</tspan></text> <rect x="400.2" y="217.8" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(19.2 406.2 223.8)"/> <rect x="418.7" y="233.2" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(16.0 424.7 239.2)"/> <rect x="441.0" y="229.7" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(12.9 447.0 235.7)"/> <rect x="458.1" y="242.4" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(9.8 464.1 248.4)"/> <rect x="477.2" y="236.2" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(6.9 483.2 242.2)"/> <rect x="493.2" y="246.9" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(4.1 499.2 252.9)"/> <rect x="509.5" y="238.8" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(1.5 515.5 244.8)"/> <rect x="524.4" y="247.9" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-1.0 530.4 253.9)"/> <rect x="538.2" y="238.4" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-3.4 544.2 244.4)"/> <rect x="552.3" y="246.4" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-5.6 558.3 252.4)"/> <rect x="563.8" y="236.0" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-7.6 569.8 242.0)"/> <rect x="577.1" y="243.2" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-9.6 583.1 249.2)"/> <rect x="586.6" y="232.3" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-11.4 592.6 238.3)"/> <rect x="599.1" y="238.9" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-13.1 605.1 244.9)"/> <rect x="607.0" y="227.7" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-14.7 613.0 233.7)"/> <rect x="618.8" y="233.8" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-16.1 624.8 239.8)"/> <rect x="625.1" y="222.5" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-17.5 631.1 228.5)"/> <rect x="636.3" y="228.4" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-18.7 642.3 234.4)"/> <rect x="641.2" y="217.2" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-19.9 647.2 223.2)"/> <rect x="651.8" y="222.8" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-21.0 657.8 228.8)"/> <polygon points="686.2,194.9 658.1,206.6 679.6,224.6" fill="#ffffff"/></svg></svg></a>
+        <p>Zip files are everywhere, and the way they compress data dates from 1990. But the program that writes a zip file
+          has a lot of freedom: a smarter one writes a smaller file that every unzip tool still opens. autozip is a search
+          for that smarter program, done by AI agents in a small lab that runs itself.</p>
+        <ul class="points">
+          <li><strong>Each round,</strong> an agent reads what was tried before, picks one new idea and builds it into the encoder.</li>
+          <li><strong>A fixed referee</strong> checks that every file still unzips byte for byte, times it and scores it against <code>zip -9</code>.</li>
+          <li><strong>Every attempt is logged.</strong> Better versions are kept; the rest are undone, and their changes saved for later rounds.</li>
+        </ul>
+        <p><strong>The goal:</strong> zip files smaller than Google's zopfli, in half of its time. At its first milestone it is 6% smaller
+          than <code>zip -9</code>, with its strongest level just ahead of zopfli on the practice files.</p>
+        <p class="links-row"><a href="https://github.com/ramialbatal/autozip">See the project</a> · <a href="https://github.com/ramialbatal/autozip/blob/main/results.tsv">Every experiment</a></p>
+        <div class="tags"><span>AI agents</span><span>Compression</span><span>Open source</span></div>
+      </div>
+    </section>
+
+    <footer>
+      &copy; <span id="y">2026</span> Rami Albatal
+    </footer>
   </main>
-  <footer>
-    &copy; <span id="y">2026</span> Rami Albatal
-  </footer>
 </div>
-<script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+<script>
+  // One section at a time: the menu sets the address (#bio, #clocks, #autozip), so links and the back button work
+  (function () {
+    var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
+    var links = Array.prototype.slice.call(document.querySelectorAll(".menu a"));
+    function show() {
+      var id = location.hash.slice(1);
+      if (!panels.some(function (p) { return p.id === id; })) id = panels[0].id;
+      panels.forEach(function (p) { p.classList.toggle("active", p.id === id); });
+      links.forEach(function (a) {
+        if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+      });
+    }
+    // On a phone the menu stays at the top: land just below it, at the start of the section; on a wide screen, at the top
+    var narrow = window.matchMedia("(max-width: 860px)");
+    function land() {
+      var p = document.querySelector(".panel.active");
+      if (narrow.matches) p.scrollIntoView({ block: "start" }); else window.scrollTo(0, 0);
+    }
+    window.addEventListener("hashchange", function () { show(); land(); });
+    show();
+    if (location.hash) land();
+    document.getElementById("y").textContent = new Date().getFullYear();
+  })();
+</script>
 </body>
 </html>
