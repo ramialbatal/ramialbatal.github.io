@@ -20,6 +20,8 @@
 
 ## Personal projects
 
+### Live clocks
+
 Live clocks that show the numbers behind the world's big challenges, second by second, against the goals set for them.
 Open source under the MIT licence.
 
@@ -34,3 +36,9 @@ Open source under the MIT licence.
 - [Warming Clock](https://ramialbatal.github.io/warming-clock/): how much hotter the world is than before industry,
   against the Paris limits of 1.5°C and 2°C, with a countdown at today's pace. [Source](https://github.com/ramialbatal/warming-clock)
 - [clock-core](https://github.com/ramialbatal/clock-core): the shared toolkit behind the clocks.
+
+### Auto-research
+
+- [autozip](https://github.com/ramialbatal/autozip): AI agents run compression experiments on their own, one after
+  another, to build a zip encoder that aims to beat zip -9 and Google's zopfli in half of zopfli's time. Every file it
+  writes still opens in any unzip tool, and every experiment is checked byte for byte and logged.
