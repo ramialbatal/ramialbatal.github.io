@@ -71,6 +71,7 @@
       { "@type": "WebApplication", "name": "Jobs Clock", "url": "https://ramialbatal.github.io/jobs-clock/" },
       { "@type": "WebApplication", "name": "Peace Clock", "url": "https://ramialbatal.github.io/peace-clock/" },
       { "@type": "WebApplication", "name": "Warming Clock", "url": "https://ramialbatal.github.io/warming-clock/" },
+      { "@type": "SoftwareSourceCode", "name": "mapper-builder", "url": "https://github.com/ramialbatal/mapper-builder", "codeRepository": "https://github.com/ramialbatal/mapper-builder", "description": "An agent skill that standardises messy data fields: it builds mappers that turn messy text into the matching entry of a list or hierarchy, locally and with no API key." },
       { "@type": "SoftwareSourceCode", "name": "autozip", "url": "https://github.com/ramialbatal/autozip", "codeRepository": "https://github.com/ramialbatal/autozip", "description": "An auto-research project: AI agents build a zip encoder smaller than zip -9 and Google's zopfli, in half of zopfli's time." }
     ]
   }
@@ -185,7 +186,7 @@
     .role { margin-bottom: 14px; }
     .menu { position: sticky; top: 0; z-index: 2; flex-direction: row; gap: 4px; margin: 0 -16px 28px; padding: 10px 16px;
       background: var(--bg); border-bottom: 1px solid var(--line); overflow-x: auto; }
-    .menu a { white-space: nowrap; padding: 6px 12px; }
+    .menu a { white-space: nowrap; padding: 6px 9px; }
     .side .links { margin-bottom: 16px; }
     .panel > h2 { font-size: 1.6rem; }
   }
@@ -206,8 +207,9 @@
     <nav aria-label="Sections">
       <ul class="menu">
         <li><a href="#bio">Bio</a></li>
-        <li><a href="#clocks">The clocks</a></li>
+        <li><a href="#mapper-builder">mapper-builder</a></li>
         <li><a href="#autozip">autozip</a></li>
+        <li><a href="#clocks">Clocks</a></li>
       </ul>
     </nav>
     <ul class="links">
@@ -232,6 +234,45 @@
 
       <h3 class="sub">Research</h3>
       <p>My research sits at the meeting point of computer vision, information retrieval and personal data. At Dublin City University I worked on lifelogging systems and helped organise the NTCIR Lifelog evaluation tasks, which give researchers shared datasets and benchmarks for searching personal lifelogs. Earlier, in Grenoble, I worked on automatic image annotation and visual concept detection. My publications are on <a href="https://scholar.google.com/citations?user=tuG6AlQAAAAJ">Google Scholar</a>.</p>
+    </section>
+
+    <section class="panel" id="mapper-builder" aria-labelledby="mapper-builder-h">
+      <h2 id="mapper-builder-h">mapper-builder</h2>
+      <p class="lede">An agent skill that standardises messy data fields before you count or analyse them.</p>
+      <div class="card project">
+        <a class="thumb" href="https://github.com/ramialbatal/mapper-builder" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 600 110" preserveAspectRatio="xMidYMid slice" role="img" aria-label="mapper-builder: messy texts mapped to the entries of a list"><rect width="600" height="110" fill="#0d1117"/><svg x="120" y="4" width="360" height="102" viewBox="0 20 1200 330" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><defs> <linearGradient id="mb-word" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#79c0ff"/><stop offset="1" stop-color="#56d364"/></linearGradient> <linearGradient id="mb-flow" gradientUnits="userSpaceOnUse" x1="230" y1="0" x2="840" y2="0"><stop offset="0" stop-color="#79c0ff"/><stop offset="1" stop-color="#56d364"/></linearGradient> </defs> <rect width="1200" height="400" rx="20" fill="#0d1117"/> <text x="600" y="104" text-anchor="middle" font-size="88" font-weight="800" letter-spacing="-2.5" fill="#f0f6fc">mapper<tspan fill="url(#mb-word)">builder</tspan></text> <g font-size="21" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#c9d1d9"> <rect x="96" y="172" width="126" height="42" rx="21" fill="#161b22" stroke="#30363d" stroke-width="2"/> <text x="159" y="200" text-anchor="middle">"k8s"</text> <rect x="64" y="230" width="210" height="42" rx="21" fill="#161b22" stroke="#30363d" stroke-width="2"/> <text x="169" y="258" text-anchor="middle">"55in oled tv"</text> <rect x="88" y="288" width="196" height="42" rx="21" fill="#161b22" stroke="#30363d" stroke-width="2"/> <text x="186" y="316" text-anchor="middle">"people mgmt"</text> </g> <g fill="none" stroke="url(#mb-flow)" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 13"> <path d="M234 193 C 440 193, 560 197, 760 197"/> <path d="M286 251 C 480 251, 640 253, 832 253"/> <path d="M296 309 C 480 309, 600 307, 760 307"/> </g> <g stroke="#6e7681" stroke-width="3" fill="none" stroke-linejoin="round"> <path d="M1010 162 V 170 H 825 V 180 M 1010 170 H 1121 V 180"/> <path d="M825 214 V 224 H 912 V 236"/> <path d="M912 270 V 280 H 825 V 290 M 912 280 H 1085 V 290 M 955 280 V 290"/> </g> <rect x="955" y="134" width="110" height="28" rx="8" fill="#21262d" stroke="#8b949e" stroke-width="3"/> <g stroke-width="3"> <rect x="770" y="180" width="110" height="34" rx="9" fill="#0f2d17" stroke="#56d364"/> <rect x="1066" y="180" width="110" height="34" rx="9" fill="#21262d" stroke="#8b949e"/> <rect x="842" y="236" width="140" height="34" rx="9" fill="#0f2d17" stroke="#56d364"/> <rect x="770" y="290" width="110" height="34" rx="9" fill="#0f2d17" stroke="#56d364"/> <rect x="900" y="290" width="110" height="34" rx="9" fill="#21262d" stroke="#8b949e"/> <rect x="1030" y="290" width="110" height="34" rx="9" fill="#21262d" stroke="#8b949e"/> </g> <g fill="none" stroke="#56d364" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"> <path d="M813 197 l7 7 l14 -14"/> <path d="M900 253 l7 7 l14 -14"/> <path d="M813 307 l7 7 l14 -14"/> </g> </svg></svg></a>
+        <p>Data names the same thing in many ways: "sr. sw eng", "Senior software engineer", "SWE". mapper-builder builds a
+          mapper for each such field: it takes a messy text and returns the matching entry of your list or hierarchy, such as
+          O*NET occupations, ESCO skills, ICD-10 diagnoses or your own categories, so your counts and analyses are right.</p>
+        <ul class="points">
+          <li><strong>How it works:</strong> your agent asks five quick questions per field, prepares the list once, and saves the result as its own skill that any agent can reuse.</li>
+          <li><strong>Local by default:</strong> it runs on your computer, free, with no API key. Online models are optional.</li>
+          <li><strong>Honest about accuracy:</strong> every answer is labelled confident or unsure, and with about 50 checked examples it measures its own accuracy.</li>
+          <li><strong>Any agent:</strong> Claude Code, Codex, Cursor, Gemini CLI and others.</li>
+        </ul>
+        <p class="links-row"><a href="https://github.com/ramialbatal/mapper-builder">See the project</a> · <a href="https://github.com/ramialbatal/mapper-builder#install">Install</a></p>
+        <div class="tags"><span>Agent skills</span><span>Data standardisation</span><span>Open source</span></div>
+      </div>
+    </section>
+
+    <section class="panel" id="autozip" aria-labelledby="autozip-h">
+      <h2 id="autozip-h">autozip</h2>
+      <p class="lede">An auto-research project: AI agents build a better zip, on their own, one experiment after another.</p>
+      <div class="card project">
+        <a class="thumb" href="https://github.com/ramialbatal/autozip" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 600 110" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The autozip wordmark: smaller zip files, found by AI agents"><rect width="600" height="110" fill="#0d1117"/><svg x="170" y="8" width="260" height="94" viewBox="380 70 440 200" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><defs><linearGradient id="az-teeth" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2c5ff"/><stop offset="1" stop-color="#8250df"/></linearGradient><linearGradient id="az-word" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d2a8ff"/><stop offset="1" stop-color="#a371f7"/></linearGradient></defs> <text x="600" y="196" text-anchor="middle" font-size="140" font-weight="800" letter-spacing="-3" fill="#f0f6fc">auto<tspan fill="url(#az-word)">zip</tspan></text> <rect x="400.2" y="217.8" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(19.2 406.2 223.8)"/> <rect x="418.7" y="233.2" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(16.0 424.7 239.2)"/> <rect x="441.0" y="229.7" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(12.9 447.0 235.7)"/> <rect x="458.1" y="242.4" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(9.8 464.1 248.4)"/> <rect x="477.2" y="236.2" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(6.9 483.2 242.2)"/> <rect x="493.2" y="246.9" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(4.1 499.2 252.9)"/> <rect x="509.5" y="238.8" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(1.5 515.5 244.8)"/> <rect x="524.4" y="247.9" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-1.0 530.4 253.9)"/> <rect x="538.2" y="238.4" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-3.4 544.2 244.4)"/> <rect x="552.3" y="246.4" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-5.6 558.3 252.4)"/> <rect x="563.8" y="236.0" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-7.6 569.8 242.0)"/> <rect x="577.1" y="243.2" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-9.6 583.1 249.2)"/> <rect x="586.6" y="232.3" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-11.4 592.6 238.3)"/> <rect x="599.1" y="238.9" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-13.1 605.1 244.9)"/> <rect x="607.0" y="227.7" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-14.7 613.0 233.7)"/> <rect x="618.8" y="233.8" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-16.1 624.8 239.8)"/> <rect x="625.1" y="222.5" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-17.5 631.1 228.5)"/> <rect x="636.3" y="228.4" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-18.7 642.3 234.4)"/> <rect x="641.2" y="217.2" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-19.9 647.2 223.2)"/> <rect x="651.8" y="222.8" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-21.0 657.8 228.8)"/> <polygon points="686.2,194.9 658.1,206.6 679.6,224.6" fill="#ffffff"/></svg></svg></a>
+        <p>Zip files are everywhere, and the way they compress data dates from 1990. But the program that writes a zip file
+          has a lot of freedom: a smarter one writes a smaller file that every unzip tool still opens. autozip is a search
+          for that smarter program, done by AI agents in a small lab that runs itself.</p>
+        <ul class="points">
+          <li><strong>Each round,</strong> an agent reads what was tried before, picks one new idea and builds it into the encoder.</li>
+          <li><strong>A fixed referee</strong> checks that every file still unzips byte for byte, times it and scores it against <code>zip -9</code>.</li>
+          <li><strong>Every attempt is logged.</strong> Better versions are kept; the rest are undone, and their changes saved for later rounds.</li>
+        </ul>
+        <p><strong>The goal:</strong> zip files smaller than Google's zopfli, in half of its time. At its first milestone it is 6% smaller
+          than <code>zip -9</code>, with its strongest level just ahead of zopfli on the practice files.</p>
+        <p class="links-row"><a href="https://github.com/ramialbatal/autozip">See the project</a> · <a href="https://github.com/ramialbatal/autozip/blob/main/results.tsv">Every experiment</a></p>
+        <div class="tags"><span>AI agents</span><span>Compression</span><span>Open source</span></div>
+      </div>
     </section>
 
     <section class="panel" id="clocks" aria-labelledby="clocks-h">
@@ -277,26 +318,6 @@
       </div>
       <p class="meta">The clocks share an open toolkit, <a href="https://github.com/ramialbatal/clock-core">clock-core</a>,
       with notes on how they're built and how to add a new one.</p>
-    </section>
-
-    <section class="panel" id="autozip" aria-labelledby="autozip-h">
-      <h2 id="autozip-h">autozip</h2>
-      <p class="lede">An auto-research project: AI agents build a better zip, on their own, one experiment after another.</p>
-      <div class="card project">
-        <a class="thumb" href="https://github.com/ramialbatal/autozip" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 600 110" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The autozip wordmark: smaller zip files, found by AI agents"><rect width="600" height="110" fill="#0d1117"/><svg x="170" y="8" width="260" height="94" viewBox="380 70 440 200" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"><defs><linearGradient id="az-teeth" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2c5ff"/><stop offset="1" stop-color="#8250df"/></linearGradient><linearGradient id="az-word" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d2a8ff"/><stop offset="1" stop-color="#a371f7"/></linearGradient></defs> <text x="600" y="196" text-anchor="middle" font-size="140" font-weight="800" letter-spacing="-3" fill="#f0f6fc">auto<tspan fill="url(#az-word)">zip</tspan></text> <rect x="400.2" y="217.8" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(19.2 406.2 223.8)"/> <rect x="418.7" y="233.2" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(16.0 424.7 239.2)"/> <rect x="441.0" y="229.7" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(12.9 447.0 235.7)"/> <rect x="458.1" y="242.4" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(9.8 464.1 248.4)"/> <rect x="477.2" y="236.2" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(6.9 483.2 242.2)"/> <rect x="493.2" y="246.9" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(4.1 499.2 252.9)"/> <rect x="509.5" y="238.8" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(1.5 515.5 244.8)"/> <rect x="524.4" y="247.9" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-1.0 530.4 253.9)"/> <rect x="538.2" y="238.4" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-3.4 544.2 244.4)"/> <rect x="552.3" y="246.4" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-5.6 558.3 252.4)"/> <rect x="563.8" y="236.0" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-7.6 569.8 242.0)"/> <rect x="577.1" y="243.2" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-9.6 583.1 249.2)"/> <rect x="586.6" y="232.3" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-11.4 592.6 238.3)"/> <rect x="599.1" y="238.9" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-13.1 605.1 244.9)"/> <rect x="607.0" y="227.7" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-14.7 613.0 233.7)"/> <rect x="618.8" y="233.8" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-16.1 624.8 239.8)"/> <rect x="625.1" y="222.5" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-17.5 631.1 228.5)"/> <rect x="636.3" y="228.4" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-18.7 642.3 234.4)"/> <rect x="641.2" y="217.2" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-19.9 647.2 223.2)"/> <rect x="651.8" y="222.8" width="12" height="12" rx="2.6" fill="url(#az-teeth)" transform="rotate(-21.0 657.8 228.8)"/> <polygon points="686.2,194.9 658.1,206.6 679.6,224.6" fill="#ffffff"/></svg></svg></a>
-        <p>Zip files are everywhere, and the way they compress data dates from 1990. But the program that writes a zip file
-          has a lot of freedom: a smarter one writes a smaller file that every unzip tool still opens. autozip is a search
-          for that smarter program, done by AI agents in a small lab that runs itself.</p>
-        <ul class="points">
-          <li><strong>Each round,</strong> an agent reads what was tried before, picks one new idea and builds it into the encoder.</li>
-          <li><strong>A fixed referee</strong> checks that every file still unzips byte for byte, times it and scores it against <code>zip -9</code>.</li>
-          <li><strong>Every attempt is logged.</strong> Better versions are kept; the rest are undone, and their changes saved for later rounds.</li>
-        </ul>
-        <p><strong>The goal:</strong> zip files smaller than Google's zopfli, in half of its time. At its first milestone it is 6% smaller
-          than <code>zip -9</code>, with its strongest level just ahead of zopfli on the practice files.</p>
-        <p class="links-row"><a href="https://github.com/ramialbatal/autozip">See the project</a> · <a href="https://github.com/ramialbatal/autozip/blob/main/results.tsv">Every experiment</a></p>
-        <div class="tags"><span>AI agents</span><span>Compression</span><span>Open source</span></div>
-      </div>
     </section>
 
     <footer>

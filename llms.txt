@@ -20,6 +20,12 @@
 
 ## Personal projects
 
+### Agent skills
+
+- [mapper-builder](https://github.com/ramialbatal/mapper-builder): an agent skill that standardises messy data fields
+  before they are counted or analysed. It builds mappers that turn messy text (job titles, receipt lines, diagnoses)
+  into the matching entry of a list or hierarchy such as O*NET, ESCO or ICD-10. Local by default, no API key.
+
 ### Live clocks
 
 Live clocks that show the numbers behind the world's big challenges, second by second, against the goals set for them.
