@@ -1,7 +1,7 @@
 # Rami Albatal
 
-> AI for things that matter. Rami Albatal is a data scientist, Head of AI at Beamery, and a researcher in
-> lifelogging and AI.
+> AI for things that matter. Rami Albatal is a data scientist, Head of AI at Beamery, founder of Perfogram, and a
+> researcher in lifelogging and AI.
 
 ## About
 
