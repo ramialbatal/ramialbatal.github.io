@@ -161,13 +161,17 @@
     column-gap: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; }
   .project .logo { grid-area: logo; align-self: start; }
   .project .logo img { display: block; width: 100%; height: auto; border-radius: 10px; }
-  .project .head { grid-area: head; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 12px; }
-  .project .title { flex: 1 1 0; min-width: 0; }
-  /* The source button: GitHub's mark and the word Source, beside the name */
-  .source { display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 32px; padding: 5px 12px; border-radius: 999px;
-    border: 1px solid var(--line); background: var(--bg); color: var(--text); text-decoration: none; font-size: 0.85rem; font-weight: 500; line-height: 1; }
-  .source svg { flex: none; }
-  .source:hover { border-color: var(--accent); color: var(--accent); }
+  .project .head { grid-area: head; display: grid; grid-template-columns: auto auto; grid-template-areas: "name source" "facts facts";
+    justify-content: start; align-items: center; column-gap: 8px; }
+  .project .title { display: contents; }
+  .project h4 { grid-area: name; white-space: nowrap; }
+  .project .facts { grid-area: facts; }
+  /* The source link: GitHub's mark right after the name (its accessible name says what it opens) */
+  .source { grid-area: source; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px;
+    border-radius: 50%; color: var(--muted); text-decoration: none; }
+  .source span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .source svg { width: 18px; height: 18px; }
+  .source:hover { color: var(--accent); background: var(--accent-soft); }
   .source:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .project h4 { font-size: 1.12rem; font-weight: 600; line-height: 1.3; margin: 0; }
   .project h4 a { color: inherit; text-decoration: none; }
@@ -185,21 +189,13 @@
     .project { grid-template-columns: 84px minmax(0, 1fr); grid-template-areas: "logo head" "summary summary" "points points" "more more";
       column-gap: 14px; padding: 16px; }
     .project .head { align-self: center; }
-    /* Two lines: the name, then the date and languages with a small Source button beside them */
-    .project .head { display: grid; grid-template-columns: auto auto; grid-template-areas: "name name" "facts source";
-      justify-content: start; align-items: center; column-gap: 8px; row-gap: 2px; }
-    .project .title { display: contents; }
-    .project h4 { grid-area: name; }
-    .project .facts { grid-area: facts; margin: 0; white-space: nowrap; }
-    .source { grid-area: source; min-height: 24px; padding: 2px 8px; gap: 4px; font-size: 0.76rem; }
-    .source svg { width: 13px; height: 13px; }
     .project .logo img { border-radius: 8px; }
     .group { font-size: 1.3rem; margin-top: 34px; }
   }
   @media (max-width: 370px) {
     .project { grid-template-columns: 72px minmax(0, 1fr); column-gap: 12px; }
-    .source span { display: none; }
-    .source { padding: 2px 6px; }
+    .project h4 { font-size: 1rem; }
+    .summary code { white-space: normal; }
   }
   footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
 
