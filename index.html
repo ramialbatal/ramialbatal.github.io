@@ -170,12 +170,9 @@
   .points { grid-area: points; margin: 0 0 12px; padding-left: 1.15em; color: var(--text); font-size: 0.95rem; }
   .points li { margin-bottom: 4px; }
   .points li::marker { color: var(--muted); }
-  .more { grid-area: more; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .more a { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px; border-radius: 999px; font-size: 0.88rem;
-    font-weight: 500; text-decoration: none; color: var(--accent); border: 1px solid var(--line); }
-  .more a:hover { border-color: var(--accent); }
-  .more li:first-child a { background: var(--accent-soft); border-color: transparent; }
-  .jump a:focus-visible, .more a:focus-visible, .project h4 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .more { grid-area: more; margin: 0; font-size: 0.95rem; line-height: 2; }
+  .more a { font-weight: 500; }
+  .jump a:focus-visible, .project h4 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   /* Phones: a small logo beside the name and date, the rest full width below */
   @media (max-width: 560px) {
     .project { grid-template-columns: 84px minmax(0, 1fr); grid-template-areas: "logo head" "summary summary" "points points" "more more";
@@ -263,11 +260,7 @@
             <li>A one-page report for legal, product and security, and a fix list for your coding agent</li>
             <li>Shows its test plan and waits for your approval before anything runs</li>
         </ul>
-        <ul class="more" aria-label="PromptVet links">
-            <li><a href="https://github.com/ramialbatal/promptvet">Code</a></li>
-            <li><a href="https://github.com/ramialbatal/promptvet#install">Install</a></li>
-            <li><a href="https://github.com/ramialbatal/promptvet#tried-on-real-projects">Real-world results</a></li>
-        </ul>
+        <p class="more"><a href="https://github.com/ramialbatal/promptvet">Source code</a></p>
       </article>
 
       <article class="project" id="mapper-builder">
@@ -282,10 +275,7 @@
             <li>Runs locally, free, with no API key</li>
             <li>Labels every answer confident or unsure, and measures its own accuracy</li>
         </ul>
-        <ul class="more" aria-label="mapper-builder links">
-            <li><a href="https://github.com/ramialbatal/mapper-builder">Code</a></li>
-            <li><a href="https://github.com/ramialbatal/mapper-builder#install">Install</a></li>
-        </ul>
+        <p class="more"><a href="https://github.com/ramialbatal/mapper-builder">Source code</a></p>
       </article>
 
       <h3 class="group" id="auto-research">Auto-research <span class="count">1</span></h3>
@@ -302,10 +292,7 @@
             <li>Hidden test files the agents never see guard against overfitting</li>
             <li>After 278 experiments: 6% smaller than <code>zip -9</code>, on par with Google's zopfli in about half its time</li>
         </ul>
-        <ul class="more" aria-label="autozip links">
-            <li><a href="https://github.com/ramialbatal/autozip">Code</a></li>
-            <li><a href="https://github.com/ramialbatal/autozip/blob/main/results.tsv">Every experiment</a></li>
-        </ul>
+        <p class="more"><a href="https://github.com/ramialbatal/autozip">Source code</a></p>
       </article>
 
       <h3 class="group" id="live-clocks">Live clocks <span class="count">5</span></h3>
@@ -322,14 +309,7 @@
             <li>Free to embed on any website</li>
             <li>Built on clock-core, a shared open toolkit</li>
         </ul>
-        <ul class="more" aria-label="Five live clocks links">
-            <li><a href="https://ramialbatal.github.io/warming-clock/">Warming</a></li>
-            <li><a href="https://ramialbatal.github.io/emissions-clock/">Emissions</a></li>
-            <li><a href="https://ramialbatal.github.io/renewables-clock/">Renewables</a></li>
-            <li><a href="https://ramialbatal.github.io/peace-clock/">Peace</a></li>
-            <li><a href="https://ramialbatal.github.io/jobs-clock/">Jobs</a></li>
-            <li><a href="https://github.com/ramialbatal/clock-core">clock-core</a></li>
-        </ul>
+        <p class="more"><a href="https://ramialbatal.github.io/warming-clock/">Warming</a> · <a href="https://ramialbatal.github.io/emissions-clock/">Emissions</a> · <a href="https://ramialbatal.github.io/renewables-clock/">Renewables</a> · <a href="https://ramialbatal.github.io/peace-clock/">Peace</a> · <a href="https://ramialbatal.github.io/jobs-clock/">Jobs</a> · <a href="https://github.com/ramialbatal/clock-core">Source code</a></p>
       </article>
     </section>
 
