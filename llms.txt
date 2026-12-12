@@ -22,6 +22,9 @@
 
 ### Agent skills
 
+- [PromptVet](https://github.com/ramialbatal/promptvet): an agent skill that finds every AI prompt in a codebase, works
+  out which ones can do real harm, tests those, and reports what held up (one page for people, a fix list for coding
+  agents). Twelve kinds of risk, mapped to the OWASP Top 10 for LLM applications.
 - [mapper-builder](https://github.com/ramialbatal/mapper-builder): an agent skill that standardises messy data fields
   before they are counted or analysed. It builds mappers that turn messy text (job titles, receipt lines, diagnoses)
   into the matching entry of a list or hierarchy such as O*NET, ESCO or ICD-10. Local by default, no API key.
@@ -43,7 +46,7 @@ Open source under the MIT licence.
   against the Paris limits of 1.5°C and 2°C, with a countdown at today's pace. [Source](https://github.com/ramialbatal/warming-clock)
 - [clock-core](https://github.com/ramialbatal/clock-core): the shared toolkit behind the clocks.
 
-### Auto-research
+### Auto-research: autozip
 
 - [autozip](https://github.com/ramialbatal/autozip): AI agents run compression experiments on their own, one after
   another, to build a zip encoder that aims to beat zip -9 and Google's zopfli in half of zopfli's time. Every file it

@@ -71,6 +71,7 @@
       { "@type": "WebApplication", "name": "Jobs Clock", "url": "https://ramialbatal.github.io/jobs-clock/" },
       { "@type": "WebApplication", "name": "Peace Clock", "url": "https://ramialbatal.github.io/peace-clock/" },
       { "@type": "WebApplication", "name": "Warming Clock", "url": "https://ramialbatal.github.io/warming-clock/" },
+      { "@type": "SoftwareSourceCode", "name": "PromptVet", "url": "https://github.com/ramialbatal/promptvet", "codeRepository": "https://github.com/ramialbatal/promptvet", "description": "An agent skill that finds every AI prompt in a codebase, tests the ones that can do harm, and reports what held up, mapped to the OWASP Top 10 for LLM applications." },
       { "@type": "SoftwareSourceCode", "name": "mapper-builder", "url": "https://github.com/ramialbatal/mapper-builder", "codeRepository": "https://github.com/ramialbatal/mapper-builder", "description": "An agent skill that standardises messy data fields: it builds mappers that turn messy text into the matching entry of a list or hierarchy, locally and with no API key." },
       { "@type": "SoftwareSourceCode", "name": "autozip", "url": "https://github.com/ramialbatal/autozip", "codeRepository": "https://github.com/ramialbatal/autozip", "description": "An auto-research project: AI agents run compression experiments on their own to build a better zip encoder, aiming to beat zip -9 and Google's zopfli in half of zopfli's time." }
     ]
@@ -148,11 +149,15 @@
 
   /* Projects: one row each, a small logo and the facts */
   .project { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 22px; padding: 26px 0; border-top: 1px solid var(--line); }
-  .project:first-of-type { border-top: 0; padding-top: 4px; }
+  .group { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted);
+    margin: 14px 0 4px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .panel > h2 + .group { margin-top: 0; padding-top: 0; border-top: 0; }
+  .group-note { color: var(--muted); font-size: 0.93rem; margin: 0 0 4px; }
+  .group + .project, .group-note + .project { border-top: 0; padding-top: 14px; }
   .project img { display: block; width: 150px; height: auto; border-radius: 10px; }
-  .project h3 { font-size: 1.15rem; font-weight: 600; margin: 0 0 2px; }
-  .project h3 a { color: inherit; text-decoration: none; }
-  .project h3 a:hover { color: var(--accent); }
+  .project h4 { font-size: 1.15rem; font-weight: 600; margin: 0 0 2px; }
+  .project h4 a { color: inherit; text-decoration: none; }
+  .project h4 a:hover { color: var(--accent); }
   .facts { color: var(--muted); font-size: 0.86rem; margin: 0 0 10px; }
   .project p { margin-bottom: 10px; }
   .project .more { font-size: 0.93rem; margin: 0; }
@@ -220,43 +225,47 @@
     <section class="panel" id="projects" aria-labelledby="projects-h">
       <h2 id="projects-h">Projects</h2>
 
-      <article class="project" id="mapper-builder">
-        <a href="https://github.com/ramialbatal/mapper-builder" tabindex="-1" aria-hidden="true"><img src="images/mapper-builder.svg" alt="" width="150" height="81"></a>
+      <h3 class="group">Agent skills</h3>
+      <p class="group-note">Skills that any coding agent can load: Claude Code, Codex, Cursor, Gemini CLI and others.</p>
+      <article class="project" id="promptvet">
+        <a href="https://github.com/ramialbatal/promptvet" tabindex="-1" aria-hidden="true"><img src="images/promptvet.svg" alt="" width="150" height="81"></a>
         <div>
-          <h3><a href="https://github.com/ramialbatal/mapper-builder">mapper-builder</a></h3>
-          <p class="facts">Agent skill · Python · 2026</p>
-          <p>Maps messy text to the matching entry of a list or taxonomy: <code>"sr. sw eng"</code> to O*NET's Software
-            Developers, a receipt line to a product category, a note to an ICD-10 code. It builds one reusable mapper per
-            field, runs locally with no API key, and labels every answer confident or unsure, measuring its accuracy on
-            checked examples.</p>
-          <p class="more"><a href="https://github.com/ramialbatal/mapper-builder">Code</a> · <a href="https://github.com/ramialbatal/mapper-builder#install">Install</a> · Works with Claude Code, Codex, Cursor and Gemini CLI</p>
+          <h4><a href="https://github.com/ramialbatal/promptvet">PromptVet</a></h4>
+          <p class="facts">December 2026 · Python</p>
+          <p>Finds every AI prompt in your code, works out which ones can do real harm, and tests those, then reports what held up: one page that legal, product and security can read, and a fix list for your coding agent. It checks twelve kinds of risk, from hidden instructions in documents to leaking data and runaway cost, mapped to the OWASP Top 10 for LLM applications, and shows its test plan before anything runs.</p>
+          <p class="more"><a href="https://github.com/ramialbatal/promptvet">Code</a> · <a href="https://github.com/ramialbatal/promptvet#install">Install</a> · <a href="https://github.com/ramialbatal/promptvet#tried-on-real-projects">Tried on real projects</a></p>
         </div>
       </article>
 
+      <article class="project" id="mapper-builder">
+        <a href="https://github.com/ramialbatal/mapper-builder" tabindex="-1" aria-hidden="true"><img src="images/mapper-builder.svg" alt="" width="150" height="81"></a>
+        <div>
+          <h4><a href="https://github.com/ramialbatal/mapper-builder">mapper-builder</a></h4>
+          <p class="facts">December 2026 · Python</p>
+          <p>Maps messy text to the matching entry of a list or taxonomy: <code>"sr. sw eng"</code> to O*NET's Software Developers, a receipt line to a product category, a note to an ICD-10 code. It builds one reusable mapper per field, runs locally with no API key, and labels every answer confident or unsure, measuring its accuracy on checked examples.</p>
+          <p class="more"><a href="https://github.com/ramialbatal/mapper-builder">Code</a> · <a href="https://github.com/ramialbatal/mapper-builder#install">Install</a></p>
+        </div>
+      </article>
+
+      <h3 class="group">Auto-research</h3>
       <article class="project" id="autozip">
         <a href="https://github.com/ramialbatal/autozip" tabindex="-1" aria-hidden="true"><img src="images/autozip.svg" alt="" width="150" height="81"></a>
         <div>
-          <h3><a href="https://github.com/ramialbatal/autozip">autozip</a></h3>
-          <p class="facts">Auto-research · Python, C · 2026</p>
-          <p>AI agents run compression experiments on their own, one after another, to build a better zip encoder whose files
-            still open in any unzip tool. A fixed referee checks every file byte for byte, times it and scores it; test files
-            the agents never see guard against overfitting. First milestone: 6% smaller than <code>zip -9</code>, aiming to
-            beat Google's zopfli in half its time.</p>
+          <h4><a href="https://github.com/ramialbatal/autozip">autozip</a></h4>
+          <p class="facts">November 2026 · Python, C</p>
+          <p>AI agents run compression experiments on their own, one after another, to build a better zip encoder whose files still open in any unzip tool. A fixed referee checks every file byte for byte, times it and scores it; hidden test files guard against overfitting. After 278 experiments it is 6% smaller than <code>zip -9</code>, and its strongest level matches Google's zopfli in about half its time.</p>
           <p class="more"><a href="https://github.com/ramialbatal/autozip">Code</a> · <a href="https://github.com/ramialbatal/autozip/blob/main/results.tsv">Every experiment</a></p>
         </div>
       </article>
 
+      <h3 class="group">Live clocks</h3>
       <article class="project" id="clocks">
         <a href="https://ramialbatal.github.io/warming-clock/" tabindex="-1" aria-hidden="true"><img src="images/clocks.svg" alt="" width="150" height="81"></a>
         <div>
-          <h3><a href="https://ramialbatal.github.io/warming-clock/">Live clocks</a></h3>
-          <p class="facts">Web · JavaScript · 2026</p>
-          <p>Five live clocks, each answering one question in plain words from the latest official data: global warming,
-            CO&#8322; and methane emissions, renewable power, military spending and lives lost to war, and jobs. In English,
-            French, Spanish and Arabic, free to embed, and built on a shared open toolkit.</p>
-          <p class="more"><a href="https://ramialbatal.github.io/warming-clock/">Warming</a> · <a href="https://ramialbatal.github.io/emissions-clock/">Emissions</a> ·
-            <a href="https://ramialbatal.github.io/renewables-clock/">Renewables</a> · <a href="https://ramialbatal.github.io/peace-clock/">Peace</a> · <a href="https://ramialbatal.github.io/jobs-clock/">Jobs</a> ·
-            <a href="https://github.com/ramialbatal/clock-core">clock-core</a></p>
+          <h4><a href="https://ramialbatal.github.io/warming-clock/">Five live clocks</a></h4>
+          <p class="facts">Since June 2026 · JavaScript</p>
+          <p>Each clock answers one question in plain words from the latest official data: global warming, CO&#8322; and methane emissions, renewable power, military spending and lives lost to war, and jobs. In English, French, Spanish and Arabic, free to embed, and built on a shared open toolkit.</p>
+          <p class="more"><a href="https://ramialbatal.github.io/warming-clock/">Warming</a> · <a href="https://ramialbatal.github.io/emissions-clock/">Emissions</a> · <a href="https://ramialbatal.github.io/renewables-clock/">Renewables</a> · <a href="https://ramialbatal.github.io/peace-clock/">Peace</a> · <a href="https://ramialbatal.github.io/jobs-clock/">Jobs</a> · <a href="https://github.com/ramialbatal/clock-core">clock-core</a></p>
         </div>
       </article>
     </section>
