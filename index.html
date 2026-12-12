@@ -161,13 +161,13 @@
     column-gap: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; }
   .project .logo { grid-area: logo; align-self: start; }
   .project .logo img { display: block; width: 100%; height: auto; border-radius: 10px; }
-  .project .head { grid-area: head; display: grid; grid-template-columns: auto auto; grid-template-areas: "name source" "facts facts";
+  .project .head { grid-area: head; display: grid; grid-template-columns: auto 1fr; grid-template-areas: "name source" "facts facts";
     justify-content: start; align-items: center; column-gap: 8px; }
   .project .title { display: contents; }
   .project h4 { grid-area: name; white-space: nowrap; }
   .project .facts { grid-area: facts; }
   /* The source link: GitHub's mark right after the name (its accessible name says what it opens) */
-  .source { grid-area: source; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px;
+  .source { grid-area: source; justify-self: start; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px;
     border-radius: 50%; color: var(--muted); text-decoration: none; }
   .source span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .source svg { width: 18px; height: 18px; }
