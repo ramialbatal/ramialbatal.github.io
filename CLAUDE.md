@@ -15,7 +15,7 @@
 - Site name: "AI for things that matter" (homepage `WebSite` structured data, and `og:site_name` on the homepage and
   every clock). Google shows one name and one icon (`favicon.ico`, `favicon.svg`) for all of ramialbatal.github.io.
 - Layout: a sidebar (photo, name, menu, profile links) and one section at a time in the centre (`section.panel`:
-  `#bio`, `#projects`). Projects has groups (`h3.group`: Agent skills, Auto-research, Live clocks), each a
-  list of `article.project` rows (`#promptvet`, `#mapper-builder`, `#autozip`, `#clocks`) with a small logo from
-  `images/` and a date; a new skill is one more row under Agent skills; an address naming a project opens Projects there. To add a section, such as
+  `#bio`, `#projects`). Projects has jump buttons and groups (`h3.group` with a count: `#agent-skills`,
+  `#auto-research`, `#live-clocks`), each a list of `article.project` cards (`#promptvet`, `#mapper-builder`, `#autozip`, `#clocks`) with a small logo from
+  `images/` and a date; a new skill is one more card under Agent skills (update both counts); an address naming a project opens Projects there. To add a section, such as
   writing, add a menu link and a `section.panel`. Without JavaScript every section shows in order.
