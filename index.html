@@ -131,7 +131,7 @@
   .slogan { font-family: "Source Serif 4", Georgia, serif; font-style: italic; font-size: 1.05rem; color: var(--accent); margin: 0 0 6px; }
   .role { color: var(--muted); font-size: 0.93rem; line-height: 1.5; margin: 0 0 22px; }
   .menu { display: flex; flex-direction: column; gap: 2px; margin: 0 0 22px; padding: 0; list-style: none; }
-  .menu a { display: block; padding: 7px 12px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 500; }
+  .menu a { display: block; touch-action: manipulation; padding: 7px 12px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 500; }
   .menu a:hover { background: var(--accent-soft); color: var(--accent); }
   .menu a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
   .menu a:focus-visible, .links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -384,6 +384,16 @@
       else window.scrollTo(0, 0);
     }
     window.addEventListener("hashchange", function () { land(show()); });
+    // The menu switches sections itself on the first tap, instead of waiting for the address to change:
+    // some phone browsers (Safari on iPhone) need several taps otherwise.
+    links.forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        var hash = a.getAttribute("href");
+        e.preventDefault();
+        if (location.hash !== hash) history.pushState(null, "", hash);
+        land(show());
+      });
+    });
     var first = show();
     if (first) land(first);
     document.getElementById("y").textContent = new Date().getFullYear();

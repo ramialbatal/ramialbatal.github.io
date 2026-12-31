@@ -33,7 +33,8 @@
 
 - [Forest and Fire](https://ramialbatal.github.io/forest-and-fire/): a 3D globe of 90,626 forest fires since 2002, and
   3,120 places on tropical grazing land where forest could return with a low chance of burning. Every number gives its
-  source and how sure it is. [Source](https://github.com/ramialbatal/forest-and-fire)
+  source and how sure it is. [Source](https://github.com/ramialbatal/forest-and-fire),
+  [summary for AI tools](https://ramialbatal.github.io/forest-and-fire/llms.txt)
 
 Live clocks that show the numbers behind the world's big challenges, second by second, against the goals set for them.
 Open source under the MIT licence.
