@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="320" viewBox="0 0 590 320" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="global warming tracker">
+<defs><linearGradient id="word" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#ff5a36"/></linearGradient></defs>
+<rect width="590" height="320" rx="26" fill="#1a0b05"/>
+<svg x="230" y="22" width="130" height="130" viewBox="0 0 64 64"><circle cx="30" cy="48" r="14" fill="#ff5a36" opacity=".2"/><rect x="24" y="5" width="12" height="40" rx="6" fill="#f4f5fa"/><circle cx="30" cy="48" r="10" fill="#ff5a36" stroke="#f4f5fa" stroke-width="3"/><rect x="27.500" y="16" width="5" height="30" rx="2.500" fill="#ff5a36"/><path d="M41 12h7M41 20h5M41 28h7" stroke="#ffb38a" stroke-width="3" stroke-linecap="round"/></svg>
+<text x="295" y="216" text-anchor="middle" font-size="67" font-weight="800" letter-spacing="-2" fill="#f0f6fc">global warming</text>
+<text x="295" y="286" text-anchor="middle" font-size="67" font-weight="800" letter-spacing="-2" fill="url(#word)">tracker</text>
+</svg>

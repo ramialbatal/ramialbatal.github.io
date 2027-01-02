@@ -24,8 +24,8 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="alternate" type="text/plain" href="https://ramialbatal.github.io/llms.txt" title="Summary for AI tools">
-<!-- The site's name for search results (Google shows it above every page of ramialbatal.github.io, clocks included);
-     every clock's og:site_name must match it -->
+<!-- The site's name for search results (Google shows it above every page of ramialbatal.github.io, trackers included);
+     every tracker's og:site_name must match it -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -66,11 +66,11 @@
       "https://github.com/ramialbatal"
     ],
     "subjectOf": [
-      { "@type": "WebApplication", "name": "Emissions Clock", "url": "https://ramialbatal.github.io/emissions-clock/" },
-      { "@type": "WebApplication", "name": "Renewables Clock", "url": "https://ramialbatal.github.io/renewables-clock/" },
-      { "@type": "WebApplication", "name": "Jobs Clock", "url": "https://ramialbatal.github.io/jobs-clock/" },
-      { "@type": "WebApplication", "name": "Peace Clock", "url": "https://ramialbatal.github.io/peace-clock/" },
-      { "@type": "WebApplication", "name": "Warming Clock", "url": "https://ramialbatal.github.io/warming-clock/" },
+      { "@type": "WebApplication", "name": "CO₂ Emissions Tracker", "url": "https://ramialbatal.github.io/co2-emissions-tracker/", "description": "CO₂ and methane released by the world and major emitters so far this year, and how much of the carbon budget for 1.5°C is left." },
+      { "@type": "WebApplication", "name": "Renewable Energy Tracker", "url": "https://ramialbatal.github.io/renewable-energy-tracker/", "description": "Electricity from solar, wind, hydro and other renewables this year, against the goal of tripling capacity by 2030." },
+      { "@type": "WebApplication", "name": "Unemployment Tracker", "url": "https://ramialbatal.github.io/unemployment-tracker/", "description": "Net new jobs this year next to the number of people looking for work, and the world's workers told as 100 people." },
+      { "@type": "WebApplication", "name": "Peace Tracker", "url": "https://ramialbatal.github.io/peace-tracker/", "description": "World military spending this year next to the lives lost to war and what the same money could pay for." },
+      { "@type": "WebApplication", "name": "Global Warming Tracker", "url": "https://ramialbatal.github.io/global-warming-tracker/", "description": "How much hotter the world is than before industry, against the Paris limits of 1.5°C and 2°C, with a countdown at today's pace." },
       { "@type": "WebApplication", "name": "Forest and Fire", "url": "https://ramialbatal.github.io/forest-and-fire/", "description": "A 3D globe of the world's forest fires since 2002, and the places where forest could return." },
       { "@type": "SoftwareSourceCode", "name": "PromptVet", "url": "https://github.com/ramialbatal/promptvet", "codeRepository": "https://github.com/ramialbatal/promptvet", "description": "An agent skill that finds every AI prompt in a codebase, tests the ones that can do harm, and reports what held up, mapped to the OWASP Top 10 for LLM applications." },
       { "@type": "SoftwareSourceCode", "name": "mapper-builder", "url": "https://github.com/ramialbatal/mapper-builder", "codeRepository": "https://github.com/ramialbatal/mapper-builder", "description": "An agent skill that standardises messy data fields: it builds mappers that turn messy text into the matching entry of a list or hierarchy, locally and with no API key." },
@@ -190,6 +190,7 @@
     .project { grid-template-columns: 84px minmax(0, 1fr); grid-template-areas: "logo head" "summary summary" "points points" "more more";
       column-gap: 14px; padding: 16px; }
     .project .head { align-self: center; }
+    .project h4 { white-space: normal; }   /* long names may take two lines */
     .project .logo img { border-radius: 8px; }
     .group { font-size: 1.3rem; margin-top: 34px; }
   }
@@ -319,7 +320,7 @@
       </article>
 
       <h3 class="group" id="open-data">Open data stories <span class="count">6</span></h3>
-      <p class="group-note">The world's big questions, answered from open data in plain words, with every number's source.</p>
+      <p class="group-note">The world's big questions, answered from open data in plain words, with every number's source. The five trackers are in English, French, Spanish and Arabic, free to embed on any website, and built on <a href="https://github.com/ramialbatal/clock-core">clock-core</a>, a shared open toolkit.</p>
       <article class="project" id="forest-and-fire">
         <a class="logo" href="https://ramialbatal.github.io/forest-and-fire/" tabindex="-1" aria-hidden="true"><img src="images/forest-and-fire.svg" alt="" width="132" height="72"></a>
         <div class="head">
@@ -338,22 +339,95 @@
         <p class="more"><a href="https://ramialbatal.github.io/forest-and-fire/">Open the globe</a></p>
       </article>
 
-      <article class="project" id="clocks">
-        <a class="logo" href="https://ramialbatal.github.io/warming-clock/" tabindex="-1" aria-hidden="true"><img src="images/clocks.svg" alt="" width="132" height="72"></a>
+      <span id="clocks"></span><!-- older links end in #clocks -->
+      <article class="project" id="co2-emissions-tracker">
+        <a class="logo" href="https://ramialbatal.github.io/co2-emissions-tracker/" tabindex="-1" aria-hidden="true"><img src="images/co2-emissions-tracker.svg" alt="" width="132" height="72"></a>
         <div class="head">
           <div class="title">
-          <h4><a href="https://ramialbatal.github.io/warming-clock/">Five clocks</a></h4>
+          <h4><a href="https://ramialbatal.github.io/co2-emissions-tracker/">CO₂ Emissions Tracker</a></h4>
           <p class="facts">Jun 2026 · JavaScript</p>
           </div>
-          <a class="source" href="https://github.com/ramialbatal/clock-core" aria-label="Source code of the live clocks on GitHub"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Source</span></a>
+          <a class="source" href="https://github.com/ramialbatal/co2-emissions-tracker" aria-label="Source code of the CO₂ Emissions Tracker on GitHub"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Source</span></a>
         </div>
-        <p class="summary">Each clock answers one question from the latest official data: warming, emissions, renewables, war and peace, and jobs.</p>
+        <p class="summary">How much CO₂ can we still release?</p>
         <ul class="points">
-            <li>In English, French, Spanish and Arabic</li>
-            <li>Free to embed on any website</li>
-            <li>Built on clock-core, a shared open toolkit</li>
+            <li>The carbon budget for 1.5°C, shown as little factories</li>
+            <li>Live counts for the world and 18 countries and regions, with methane too</li>
+            <li>Try a yearly cut and see where it leads</li>
         </ul>
-        <p class="more"><a href="https://ramialbatal.github.io/warming-clock/">Warming</a> · <a href="https://ramialbatal.github.io/emissions-clock/">Emissions</a> · <a href="https://ramialbatal.github.io/renewables-clock/">Renewables</a> · <a href="https://ramialbatal.github.io/peace-clock/">Peace</a> · <a href="https://ramialbatal.github.io/jobs-clock/">Jobs</a></p>
+        <p class="more"><a href="https://ramialbatal.github.io/co2-emissions-tracker/">Open the tracker</a></p>
+      </article>
+
+      <article class="project" id="renewable-energy-tracker">
+        <a class="logo" href="https://ramialbatal.github.io/renewable-energy-tracker/" tabindex="-1" aria-hidden="true"><img src="images/renewable-energy-tracker.svg" alt="" width="132" height="72"></a>
+        <div class="head">
+          <div class="title">
+          <h4><a href="https://ramialbatal.github.io/renewable-energy-tracker/">Renewable Energy Tracker</a></h4>
+          <p class="facts">Nov 2026 · JavaScript</p>
+          </div>
+          <a class="source" href="https://github.com/ramialbatal/renewable-energy-tracker" aria-label="Source code of the Renewable Energy Tracker on GitHub"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Source</span></a>
+        </div>
+        <p class="summary">Is renewable power growing fast enough?</p>
+        <ul class="points">
+            <li>The world's electricity as 100 light bulbs</li>
+            <li>Solar, wind and hydro, live, for 18 countries and regions</li>
+            <li>Checked against the goal of tripling capacity by 2030</li>
+        </ul>
+        <p class="more"><a href="https://ramialbatal.github.io/renewable-energy-tracker/">Open the tracker</a></p>
+      </article>
+
+      <article class="project" id="global-warming-tracker">
+        <a class="logo" href="https://ramialbatal.github.io/global-warming-tracker/" tabindex="-1" aria-hidden="true"><img src="images/global-warming-tracker.svg" alt="" width="132" height="72"></a>
+        <div class="head">
+          <div class="title">
+          <h4><a href="https://ramialbatal.github.io/global-warming-tracker/">Global Warming Tracker</a></h4>
+          <p class="facts">Nov 2026 · JavaScript</p>
+          </div>
+          <a class="source" href="https://github.com/ramialbatal/global-warming-tracker" aria-label="Source code of the Global Warming Tracker on GitHub"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Source</span></a>
+        </div>
+        <p class="summary">How close are we to the Paris limits?</p>
+        <ul class="points">
+            <li>The latest temperatures from Copernicus, against 1.5°C and 2°C</li>
+            <li>A countdown to the next limit at today's pace</li>
+            <li>The heat in 26 countries</li>
+        </ul>
+        <p class="more"><a href="https://ramialbatal.github.io/global-warming-tracker/">Open the tracker</a></p>
+      </article>
+
+      <article class="project" id="unemployment-tracker">
+        <a class="logo" href="https://ramialbatal.github.io/unemployment-tracker/" tabindex="-1" aria-hidden="true"><img src="images/unemployment-tracker.svg" alt="" width="132" height="72"></a>
+        <div class="head">
+          <div class="title">
+          <h4><a href="https://ramialbatal.github.io/unemployment-tracker/">Unemployment Tracker</a></h4>
+          <p class="facts">Nov 2026 · JavaScript</p>
+          </div>
+          <a class="source" href="https://github.com/ramialbatal/unemployment-tracker" aria-label="Source code of the Unemployment Tracker on GitHub"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Source</span></a>
+        </div>
+        <p class="summary">Are there enough jobs in the world?</p>
+        <ul class="points">
+            <li>The world's workers as 100 people</li>
+            <li>Informal work, working poverty, and what is known about AI</li>
+            <li>Live figures for 18 countries and regions, from the ILO</li>
+        </ul>
+        <p class="more"><a href="https://ramialbatal.github.io/unemployment-tracker/">Open the tracker</a></p>
+      </article>
+
+      <article class="project" id="peace-tracker">
+        <a class="logo" href="https://ramialbatal.github.io/peace-tracker/" tabindex="-1" aria-hidden="true"><img src="images/peace-tracker.svg" alt="" width="132" height="72"></a>
+        <div class="head">
+          <div class="title">
+          <h4><a href="https://ramialbatal.github.io/peace-tracker/">Peace Tracker</a></h4>
+          <p class="facts">Nov 2026 · JavaScript</p>
+          </div>
+          <a class="source" href="https://github.com/ramialbatal/peace-tracker" aria-label="Source code of the Peace Tracker on GitHub"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Source</span></a>
+        </div>
+        <p class="summary">What does the world spend on war, and what does it cost in lives?</p>
+        <ul class="points">
+            <li>Military spending so far this year, from SIPRI figures</li>
+            <li>Lives lost in armed conflicts, from the Uppsala Conflict Data Program</li>
+            <li>What the same money could pay for</li>
+        </ul>
+        <p class="more"><a href="https://ramialbatal.github.io/peace-tracker/">Open the tracker</a></p>
       </article>
     </section>
 
