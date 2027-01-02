@@ -29,7 +29,7 @@
   before they are counted or analysed. It builds mappers that turn messy text (job titles, receipt lines, diagnoses)
   into the matching entry of a list or hierarchy such as O*NET, ESCO or ICD-10. Local by default, no API key.
 
-### Open data, made clear
+### Open data stories
 
 - [Forest and Fire](https://ramialbatal.github.io/forest-and-fire/): a 3D globe of 90,626 forest fires since 2002, and
   3,120 places on tropical grazing land where forest could return with a low chance of burning. Every number gives its
