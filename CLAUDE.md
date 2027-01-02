@@ -5,7 +5,7 @@
   `ramialbatal/emissions-clock`, `ramialbatal/renewables-clock`, `ramialbatal/jobs-clock`, `ramialbatal/peace-clock`,
   `ramialbatal/warming-clock`, with shared code in
   `ramialbatal/clock-core` (developer notes in its `docs/` folder). Don't add clock code here.
-- Folders named after an old clock (`jobs-clock/`) hold one small page that sends old links and embedded copies to the
+- Folders named after an old clock (`jobs-clock/`, `emissions-clock/` and so on) hold one small page that sends old links and embedded copies to the
   project's new address. GitHub Pages uses it only because no repository has that name any more: never create one again.
 - Writing style: no em dashes or en dashes anywhere (text, comments, images). Professional but approachable.
 - Don't add an email address to any page.
