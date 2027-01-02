@@ -47,7 +47,7 @@ French, Spanish and Arabic, free to embed, open source under the MIT licence.
   [Source](https://github.com/ramialbatal/global-warming-tracker)
 - [Unemployment Tracker](https://ramialbatal.github.io/unemployment-tracker/): Net new jobs this year next to the number of people looking for work, and the world's workers told as 100 people.
   [Source](https://github.com/ramialbatal/unemployment-tracker)
-- [Peace Tracker](https://ramialbatal.github.io/peace-tracker/): World military spending this year next to the lives lost to war and what the same money could pay for.
+- [Peace Tracker](https://ramialbatal.github.io/peace-tracker/): What the world spends on its armies and what war costs in lives: a short story in eight steps with a quiz, then live numbers, with a source for every claim.
   [Source](https://github.com/ramialbatal/peace-tracker)
 - [Data Story Kit](https://github.com/ramialbatal/data-story-kit): the open JavaScript kit behind the trackers, for anyone who wants to turn open
   data into a story: slides, quizzes, live numbers and sources, with an example to copy and a guide.
