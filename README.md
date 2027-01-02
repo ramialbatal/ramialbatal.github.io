@@ -8,4 +8,4 @@ The trackers linked from the site are separate open projects:
 [Global Warming Tracker](https://github.com/ramialbatal/global-warming-tracker),
 [Unemployment Tracker](https://github.com/ramialbatal/unemployment-tracker),
 [Peace Tracker](https://github.com/ramialbatal/peace-tracker),
-built on [clock-core](https://github.com/ramialbatal/clock-core).
+built on [Data Story Kit](https://github.com/ramialbatal/data-story-kit).
