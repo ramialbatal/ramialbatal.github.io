@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="320" viewBox="0 0 590 320" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="CO₂ emissions tracker">
+<defs><linearGradient id="word" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffb38a"/><stop offset="1" stop-color="#ff6b3d"/></linearGradient></defs>
+<rect width="590" height="320" rx="26" fill="#1a0b05"/>
+<svg x="230" y="22" width="130" height="130" viewBox="0 0 64 64"><g fill="#ffb38a" opacity=".55"><circle cx="25" cy="11" r="5"/><circle cx="32" cy="7" r="4"/><circle cx="42" cy="11" r="5"/><circle cx="50" cy="7" r="4"/></g><path d="M20 56V19h9v37zM37 56V19h9v37z" fill="#ff6b3d"/><path d="M8 58V42l12-7v7l12-7v7l12-7v7h12v16z" fill="#ff8a5c"/><path d="M14 47h6v5h-6zM27 47h6v5h-6zM40 47h6v5h-6z" fill="#2a0f06"/></svg>
+<text x="295" y="216" text-anchor="middle" font-size="72" font-weight="800" letter-spacing="-2" fill="#f0f6fc">CO₂ emissions</text>
+<text x="295" y="291" text-anchor="middle" font-size="72" font-weight="800" letter-spacing="-2" fill="url(#word)">tracker</text>
+</svg>
